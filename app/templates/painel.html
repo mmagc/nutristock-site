@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+<h1>Painel · {{ hoje|data }}</h1>
+
+<div class="numeros">
+  <div class="numero {% if alertas.vencidos %}n-erro{% endif %}"><b>{{ alertas.vencidos|length }}</b> lotes vencidos com saldo</div>
+  <div class="numero {% if alertas.vencendo %}n-alerta{% endif %}"><b>{{ alertas.vencendo|length }}</b> lotes vencem em até 30 dias</div>
+  <div class="numero {% if alertas.estoque_baixo %}n-alerta{% endif %}"><b>{{ alertas.estoque_baixo|length }}</b> produtos abaixo do mínimo</div>
+  <div class="numero"><b>{{ alertas.quarentena|length }}</b> lotes em quarentena</div>
+  <div class="numero"><b>{{ pendentes|length }}</b> pedidos aguardando expedição</div>
+</div>
+
+<div class="grade grade-painel">
+<section class="cartao">
+  <h2>Validade</h2>
+  {% if not alertas.vencidos and not alertas.vencendo %}<p class="sutil">Nenhum lote vence nos próximos 30 dias.</p>{% endif %}
+  <table>
+    <thead><tr><th>Produto</th><th>Lote</th><th>Validade</th><th class="num">Saldo</th><th>Prazo</th></tr></thead>
+    <tbody>
+    {% for a in alertas.vencidos %}
+      <tr class="linha-critico"><td>{{ a.lote.produto.nome }}</td><td><a href="/lotes/{{ a.lote.id }}">{{ a.lote.numero }}</a></td>
+        <td>{{ a.lote.validade|data }}</td><td class="num">{{ a.lote.quantidade }}</td><td><b>Vencido há {{ a.dias }} dia(s)</b></td></tr>
+    {% endfor %}
+    {% for a in alertas.vencendo %}
+      <tr class="linha-{{ a.nivel }}"><td>{{ a.lote.produto.nome }}</td><td><a href="/lotes/{{ a.lote.id }}">{{ a.lote.numero }}</a></td>
+        <td>{{ a.lote.validade|data }}</td><td class="num">{{ a.lote.quantidade }}</td><td>{{ a.dias }} dia(s)</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="legenda"><span class="cor cor-critico"></span> até 7 dias ou vencido · <span class="cor cor-atencao"></span> até 15 dias · <span class="cor cor-aviso"></span> até 30 dias</p>
+</section>
+
+<section class="cartao">
+  <h2>Estoque abaixo do mínimo</h2>
+  {% if not alertas.estoque_baixo %}<p class="sutil">Todos os produtos estão acima do mínimo.</p>{% else %}
+  <table>
+    <thead><tr><th>Produto</th><th class="num">Disponível</th><th class="num">Mínimo</th></tr></thead>
+    <tbody>
+    {% for a in alertas.estoque_baixo %}
+      <tr><td>{{ a.produto.codigo }} - {{ a.produto.nome }}</td><td class="num"><b>{{ a.disponivel }}</b></td><td class="num">{{ a.produto.estoque_minimo }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>{% endif %}
+
+  {% if alertas.quarentena %}
+  <h2>Em quarentena (aguardando a Qualidade)</h2>
+  <ul>{% for l in alertas.quarentena %}
+    <li><a href="/lotes/{{ l.id }}">{{ l.produto.nome }} · lote {{ l.numero }}</a> · recebido a {{ l.temperatura }} °C</li>
+  {% endfor %}</ul>{% endif %}
+</section>
+</div>
+
+{% if pendentes and (pode('pedidos') or pode('expedicao')) %}
+<section class="cartao">
+  <h2>Pedidos aguardando expedição</h2>
+  <table>
+    <thead><tr><th>Nº</th><th>Cliente</th><th>Data</th><th class="num">Total</th></tr></thead>
+    <tbody>{% for p in pendentes %}
+      <tr><td><a href="/pedidos/{{ p.id }}">{{ p.id }}</a></td><td>{{ p.cliente.nome }}</td><td>{{ p.data|datahora }}</td><td class="num">{{ p.total|moeda }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

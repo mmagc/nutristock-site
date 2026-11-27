@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532f">
+  <title>{% block titulo %}NutriStock{% endblock %} · NutriStock</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css?v=4">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+{% if usuario %}
+{% macro item(url, texto) -%}
+  {%- set caminho = request.url.path -%}
+  <a href="{{ url }}" class="{{ 'ativo' if (caminho == url or (url != '/' and caminho.startswith(url))) else '' }}"
+     {% if caminho == url %}aria-current="page"{% endif %}>{{ texto }}</a>
+{%- endmacro %}
+<header class="topo" id="topo">
+  <div class="topo-barra">
+    <a class="marca" href="/" aria-label="NutriStock, ir para o painel">
+      <img src="/static/logo.svg" alt="" width="36" height="36">
+      <span class="marca-nome">Nutri<b>Stock</b></span>
+    </a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"
+            onclick="const t=document.getElementById('topo'); const a=t.classList.toggle('aberto'); this.setAttribute('aria-expanded', a);">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <div class="menu-links">
+      {{ item('/', 'Painel') }}
+      {% if pode('pedidos') or pode('expedicao') %}{{ item('/pedidos', 'Pedidos') }}{% endif %}
+      {% if pode('entrada') %}{{ item('/entrada', 'Entrada') }}{% endif %}
+      {% if pode('estoque') %}{{ item('/estoque', 'Estoque') }}{% endif %}
+      {% if pode('perdas') %}{{ item('/perdas', 'Perdas') }}{% endif %}
+      {% if pode('produtos') %}{{ item('/produtos', 'Produtos') }}{% endif %}
+      {% if pode('fornecedores') %}{{ item('/fornecedores', 'Fornecedores') }}{% endif %}
+      {% if pode('clientes') %}{{ item('/clientes', 'Clientes') }}{% endif %}
+      {% if pode('relatorios') %}{{ item('/relatorios', 'Relatórios') }}{% endif %}
+      {% if pode('relatorios') or pode('qualidade') %}{{ item('/historico', 'Histórico') }}{% endif %}
+      {% if pode('usuarios') %}{{ item('/usuarios', 'Usuários') }}{% endif %}
+    </div>
+    <div class="quem">
+      <span class="avatar" aria-hidden="true">{{ usuario.nome[:1] }}</span>
+      <span class="quem-texto"><b>{{ usuario.nome }}</b><small>{{ PERFIS[usuario.perfil] }}</small></span>
+      <a class="sair" href="/logout">Sair</a>
+    </div>
+  </nav>
+</header>
+{% endif %}
+<main>
+  {% for tipo, texto in mensagens %}<div class="msg msg-{{ tipo }}" role="status">{{ texto }}</div>{% endfor %}
+  {% if erro %}<div class="msg msg-erro" role="alert">{{ erro }}</div>{% endif %}
+  {% block conteudo %}{% endblock %}
+</main>
+<script>
+  // Em telas pequenas, cada linha de tabela vira um cartão: cada célula ganha o nome da sua coluna.
+  document.querySelectorAll('main table:not(.sem-cartao)').forEach(function (tabela) {
+    const nomes = Array.from(tabela.querySelectorAll('thead th')).map(function (th) { return th.textContent.trim(); });
+    tabela.querySelectorAll('tbody tr').forEach(function (linha) {
+      Array.from(linha.children).forEach(function (celula, i) {
+        if (nomes[i] && !celula.hasAttribute('colspan')) celula.dataset.label = nomes[i];
+      });
+    });
+    tabela.classList.add('responsiva');
+    const caixa = document.createElement('div');
+    caixa.className = 'rolagem';
+    tabela.parentNode.insertBefore(caixa, tabela);
+    caixa.appendChild(tabela);
+  });
+</script>
+</body>
+</html>

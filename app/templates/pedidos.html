@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block titulo %}Pedidos{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Pedidos de venda</h1>
+  {% if pode('pedidos') %}<a class="botao primario" href="/pedidos/novo">+ Novo pedido</a>{% endif %}
+</div>
+<form class="filtro" method="get">
+  <select name="status" aria-label="Situação">
+    <option value="">Todos</option>
+    {% for k, v in [('reservado','Reservados (a expedir)'),('expedido','Expedidos'),('cancelado','Cancelados')] %}
+    <option value="{{ k }}" {% if status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+  </select><button>Filtrar</button>
+</form>
+<table>
+  <thead><tr><th>Nº</th><th>Cliente</th><th>Data</th><th class="num">Itens</th><th class="num">Total</th><th>Situação</th></tr></thead>
+  <tbody>{% for p in pedidos %}
+    <tr><td><a href="/pedidos/{{ p.id }}">{{ p.id }}</a></td><td>{{ p.cliente.nome }}</td><td>{{ p.data|datahora }}</td>
+      <td class="num">{{ p.itens|length }}</td><td class="num">{{ p.total|moeda }}</td><td>{{ m.situacao(p.status) }}</td></tr>
+  {% else %}<tr><td colspan="6" class="sutil">Nenhum pedido.</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

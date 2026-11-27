@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Novo pedido{% endblock %}
+{% block conteudo %}
+<h1>Novo pedido de venda</h1>
+<form method="post" class="cartao">
+  <label>Cliente *
+    <select name="cliente_id" required><option value="">Escolha...</option>
+      {% for c in clientes %}<option value="{{ c.id }}" {% if dados.cliente_id == c.id|string %}selected{% endif %}>{{ c.nome }} · {{ c.documento|doc }}</option>{% endfor %}
+    </select></label>
+
+  <table class="itens sem-cartao" id="itens">
+    <thead><tr><th>Produto (código, nome ou código de barras)</th><th class="num">Quantidade</th></tr></thead>
+    <tbody>
+    {% for produto, qtd in dados.linhas %}
+      <tr><td><input name="produto" list="lista-produtos" value="{{ produto }}" autocomplete="off" aria-label="Produto"></td>
+        <td><input name="quantidade" value="{{ qtd }}" inputmode="numeric" class="qtd" aria-label="Quantidade"></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <datalist id="lista-produtos">{% for p in produtos %}<option value="{{ p.codigo }} - {{ p.nome }}"></option>{% endfor %}</datalist>
+  <p><button type="button" class="link" onclick="maisLinha()">+ adicionar linha</button></p>
+  <p class="sutil">O sistema reserva automaticamente dos lotes que vencem primeiro (FEFO). Lotes vencidos, bloqueados ou em quarentena não são usados.</p>
+  <div class="botoes"><button class="primario">Confirmar pedido</button> <a href="/pedidos">Cancelar</a></div>
+</form>
+<script>
+  function maisLinha() {
+    const corpo = document.querySelector('#itens tbody');
+    const nova = corpo.rows[0].cloneNode(true);
+    nova.querySelectorAll('input').forEach(i => i.value = '');
+    corpo.appendChild(nova);
+    nova.querySelector('input').focus();
+  }
+</script>
+{% endblock %}

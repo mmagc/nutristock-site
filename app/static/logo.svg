@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="NutriStock">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a9d63"/>
+      <stop offset="1" stop-color="#166340"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#fundo)"/>
+  <!-- caixa de estoque -->
+  <path d="M11 25.5 24 32l13-6.5v11L24 43l-13-6.5z" fill="#ffffff"/>
+  <path d="M11 25.5 24 19l13 6.5L24 32z" fill="#c9eed8"/>
+  <path d="M24 32v11" stroke="#166340" stroke-width="1.6"/>
+  <path d="M17.5 22.25 30.5 28.75" stroke="#166340" stroke-width="1.2" opacity=".35"/>
+  <!-- folha (alimento fresco) -->
+  <path d="M23.5 20.5C23 13 28 6.5 37 5.5c.6 8.6-4.6 14.6-13.5 15z" fill="#a6e8bf"/>
+  <path d="M23.8 20.2c2.6-4.6 6.2-8.6 10.6-11.6" stroke="#166340" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>

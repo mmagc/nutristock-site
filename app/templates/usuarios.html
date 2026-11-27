@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Usuários{% endblock %}
+{% block conteudo %}
+<h1>Usuários</h1>
+<form method="post" action="/usuarios" class="cartao formulario">
+  <h2 class="largo">Novo usuário</h2>
+  <label class="largo">Nome * <input name="nome" value="{{ dados.nome or '' }}" required></label>
+  <label>Login * <input name="login" value="{{ dados.login or '' }}" required autocomplete="off"></label>
+  <label>Senha * (mínimo 8) <input name="senha" type="password" required minlength="8" autocomplete="new-password"></label>
+  <label>Perfil *
+    <select name="perfil" required>{% for k, v in PERFIS.items() %}
+      <option value="{{ k }}" {% if dados.perfil == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+  <div class="botoes largo"><button class="primario">Criar usuário</button></div>
+</form>
+<table>
+  <thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Situação</th><th></th></tr></thead>
+  <tbody>{% for u in usuarios %}
+    <tr class="{% if not u.ativo %}inativo{% endif %}"><td>{{ u.nome }}</td><td>{{ u.login }}</td><td>{{ PERFIS[u.perfil] }}</td>
+      <td>{{ 'Ativo' if u.ativo else 'Desativado' }}</td>
+      <td>{% if u.id != usuario.id %}<form method="post" action="/usuarios/{{ u.id }}/ativo"><button class="link">{{ 'Desativar' if u.ativo else 'Reativar' }}</button></form>{% endif %}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

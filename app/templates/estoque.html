@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block titulo %}Estoque por lote{% endblock %}
+{% block conteudo %}
+<h1>Estoque por lote</h1>
+<form class="filtro" method="get">
+  <input name="q" value="{{ q }}" placeholder="Produto, código, lote ou código de barras" aria-label="Buscar">
+  <select name="situacao" aria-label="Situação">
+    <option value="">Todas as situações</option>
+    {% for k, v in [('liberado','Liberado'),('quarentena','Quarentena'),('bloqueado','Bloqueado'),('vencido','Vencido')] %}
+    <option value="{{ k }}" {% if situacao == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+  </select>
+  <label class="check"><input type="checkbox" name="todos" value="1" {% if todos %}checked{% endif %}> mostrar lotes zerados</label>
+  <button>Filtrar</button>
+</form>
+<table>
+  <thead><tr><th>Produto</th><th>Lote</th><th>Fornecedor</th><th>Validade</th><th class="num">Físico</th><th class="num">Reservado</th><th class="num">Livre</th><th>Situação</th></tr></thead>
+  <tbody>{% for l in lotes %}{% set sit = situacao_lote(l) %}
+    <tr><td>{{ l.produto.codigo }} - {{ l.produto.nome }}</td><td><a href="/lotes/{{ l.id }}">{{ l.numero }}</a></td>
+      <td>{{ l.fornecedor.razao_social }}</td><td>{{ l.validade|data }}</td>
+      <td class="num">{{ l.quantidade }}</td><td class="num">{{ l.reservado }}</td><td class="num">{{ l.livre }}</td>
+      <td>{{ m.situacao(sit) }}</td></tr>
+  {% else %}<tr><td colspan="8" class="sutil">Nenhum lote encontrado.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

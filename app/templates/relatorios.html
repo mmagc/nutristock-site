@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Relatórios{% endblock %}
+{% block conteudo %}
+<h1>Relatórios</h1>
+<div class="grade">
+  <a class="cartao atalho" href="/relatorios/estoque"><h2>Posição de estoque</h2><p>Saldo físico, reservado, disponível e valor por produto.</p></a>
+  <a class="cartao atalho" href="/relatorios/perdas"><h2>Perdas por período</h2><p>Quantidade e valor perdido por vencimento, avaria e devolução.</p></a>
+  <a class="cartao atalho" href="/relatorios/abc"><h2>Curva ABC</h2><p>Produtos que mais vendem em valor: A (80%), B (até 95%), C (resto).</p></a>
+  <a class="cartao atalho" href="/historico"><h2>Histórico de movimentações</h2><p>Quem fez o quê e quando no estoque.</p></a>
+</div>
+<p class="sutil">Cada relatório pode ser exportado para Excel (CSV) ou salvo em PDF pelo botão Imprimir.</p>
+{% endblock %}

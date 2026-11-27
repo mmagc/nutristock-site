@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532f">
+  <title>NutriStock</title>
+  <link rel="icon" href="app/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app/static/style.css">
+  <style>
+    .carregando { min-height: 100vh; display: grid; place-content: center; text-align: center; gap: 14px; padding: 24px; }
+    .carregando img { margin: 0 auto; border-radius: 16px; box-shadow: 0 6px 20px rgba(20,83,47,.25); }
+    .carregando h1 { margin: 0; font-weight: 500; color: var(--verde-escuro); }
+    .carregando h1 b { color: var(--verde); }
+    .barra-carga { width: min(320px, 80vw); height: 6px; margin: 0 auto; border-radius: 3px; background: var(--borda); overflow: hidden; }
+    .barra-carga span { display: block; height: 100%; width: 40%; background: var(--verde); border-radius: 3px; animation: vai 1.2s ease-in-out infinite; }
+    @keyframes vai { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .barra-carga span { animation: none; width: 100%; } }
+    body.ocupado { cursor: progress; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+</head>
+<body>
+<div class="carregando" role="status" aria-live="polite">
+  <img src="app/static/logo.svg" alt="" width="72" height="72">
+  <h1>Nutri<b>Stock</b></h1>
+  <div class="barra-carga"><span></span></div>
+  <p id="etapa">Baixando o Python para o navegador…</p>
+  <p class="sutil">Na primeira visita leva cerca de 20 segundos. Os dados ficam salvos neste navegador.</p>
+</div>
+<script>
+// Roda o sistema NutriStock (FastAPI) inteiro no navegador, com o Pyodide.
+// Cada clique ou envio de formulário vira uma "requisição" entregue direto ao app Python, sem servidor.
+const PYTHON = `
+import os, sys
+from contextlib import asynccontextmanager
+os.environ["DATABASE_URL"] = "sqlite:////dados/nutristock.db"
+os.environ["NUTRISTOCK_SECRET"] = "versao-navegador"
+sys.path.insert(0, "/home/pyodide")
+
+import bcrypt
+_gensalt = bcrypt.gensalt
+bcrypt.gensalt = lambda rounds=12, prefix=b"2b": _gensalt(4, prefix)  # shortcut: custo baixo para o navegador não travar; o servidor real usa 12
+
+from app.main import app
+from app.database import Base, SessionLocal, engine
+from app.seed import popular
+
+# O navegador não tem threads: as rotas síncronas do FastAPI rodam direto, sem threadpool.
+async def _direto(func, *args, **kwargs):
+    return func(*args, **kwargs)
+
+@asynccontextmanager
+async def _cm_direto(cm):
+    try:
+        yield cm.__enter__()
+    except Exception as e:
+        if not cm.__exit__(type(e), e, e.__traceback__):
+            raise
+    else:
+        cm.__exit__(None, None, None)
+
+for _m in list(sys.modules.values()):
+    if getattr(_m, "__name__", "").startswith(("fastapi", "starlette")):
+        if hasattr(_m, "run_in_threadpool"):
+            _m.run_in_threadpool = _direto
+        if hasattr(_m, "contextmanager_in_threadpool"):
+            _m.contextmanager_in_threadpool = _cm_direto
+
+Base.metadata.create_all(engine)
+with SessionLocal() as _db:
+    popular(_db)
+
+cookies = {}
+
+async def chamar(metodo, caminho, consulta, corpo, tipo):
+    corpo = corpo.encode()
+    cabecalhos = [(b"host", b"nutristock"), (b"content-length", str(len(corpo)).encode())]
+    if tipo:
+        cabecalhos.append((b"content-type", tipo.encode()))
+    if cookies:
+        cabecalhos.append((b"cookie", "; ".join(f"{k}={v}" for k, v in cookies.items()).encode()))
+    scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": metodo,
+             "scheme": "http", "path": caminho, "raw_path": caminho.encode(), "query_string": consulta.encode(),
+             "root_path": "", "headers": cabecalhos, "client": ("127.0.0.1", 0), "server": ("nutristock", 80)}
+    entregue = False
+
+    async def receive():
+        nonlocal entregue
+        if entregue:
+            return {"type": "http.disconnect"}
+        entregue = True
+        return {"type": "http.request", "body": corpo, "more_body": False}
+
+    resposta = {"status": 500, "headers": [], "body": b""}
+
+    async def send(msg):
+        if msg["type"] == "http.response.start":
+            resposta["status"], resposta["headers"] = msg["status"], msg.get("headers", [])
+        elif msg["type"] == "http.response.body":
+            resposta["body"] += msg.get("body", b"")
+
+    await app(scope, receive, send)
+    h = {}
+    for k, v in resposta["headers"]:
+        k, v = k.decode().lower(), v.decode("latin-1")
+        if k == "set-cookie":
+            nome, valor = v.split(";", 1)[0].split("=", 1)
+            if "1970" in v:
+                cookies.pop(nome, None)
+            else:
+                cookies[nome] = valor
+        else:
+            h[k] = v
+    return [resposta["status"], h.get("location", ""), h.get("content-type", ""),
+            h.get("content-disposition", ""), resposta["body"].decode("utf-8")]
+`;
+
+let py, chamar, atual = "/";
+const etapa = t => { const e = document.getElementById("etapa"); if (e) e.textContent = t; };
+const salvar = () => new Promise(r => py.FS.syncfs(false, r));
+
+async function iniciar() {
+  py = await loadPyodide();
+  etapa("Instalando as bibliotecas…");
+  await py.loadPackage(["micropip", "sqlite3", "sqlalchemy", "jinja2", "pydantic", "bcrypt", "anyio"]);
+  await py.pyimport("micropip").install(["fastapi==0.115.12", "python-multipart==0.0.20", "itsdangerous==2.2.0"]);
+
+  etapa("Carregando o sistema…");
+  const arquivos = await (await fetch("manifest.json")).json();
+  await Promise.all(arquivos.map(async f => {
+    const texto = await (await fetch(f)).text();
+    py.FS.mkdirTree("/home/pyodide/" + f.slice(0, f.lastIndexOf("/")));
+    py.FS.writeFile("/home/pyodide/" + f, texto);
+  }));
+
+  // O banco fica no IndexedDB do navegador: sobrevive a recarregar a página.
+  py.FS.mkdirTree("/dados");
+  py.FS.mount(py.FS.filesystems.IDBFS, {}, "/dados");
+  await new Promise(r => py.FS.syncfs(true, r));
+
+  etapa("Preparando os dados de exemplo…");
+  await py.runPythonAsync(PYTHON);
+  await salvar();
+  chamar = py.globals.get("chamar");
+  await ir("GET", location.hash.slice(1) || "/", "", "", false);
+}
+
+async function ir(metodo, url, corpo = "", tipo = "", empilhar = true) {
+  const u = new URL(url, "http://app" + atual);
+  document.body.classList.add("ocupado");
+  try {
+    const r = await chamar(metodo, u.pathname, u.search.slice(1), corpo, tipo);
+    const [status, local, ctype, disp, texto] = r.toJs();
+    r.destroy();
+    if (metodo === "POST") await salvar();
+    if (status >= 300 && status < 400 && local) return ir("GET", local, "", "", empilhar);
+    if (ctype.startsWith("text/csv")) return baixar(texto, ctype, disp);
+    atual = u.pathname + u.search;
+    if (empilhar) history.pushState(null, "", "#" + atual);
+    mostrar(texto);
+  } catch (e) {
+    console.error(e);
+    alert("Erro ao processar a página: " + e.message);
+  } finally {
+    document.body.classList.remove("ocupado");
+  }
+}
+
+function mostrar(html) {
+  const doc = new DOMParser().parseFromString(html.replaceAll('"/static/', '"app/static/'), "text/html");
+  document.title = doc.title;
+  document.body.innerHTML = doc.body.innerHTML;
+  // Scripts colocados via innerHTML não rodam: recria cada um.
+  document.body.querySelectorAll("script").forEach(s => {
+    const novo = document.createElement("script");
+    novo.textContent = s.textContent;
+    s.replaceWith(novo);
+  });
+  window.scrollTo(0, 0);
+  document.querySelector("[autofocus]")?.focus();
+}
+
+function baixar(texto, tipo, disp) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
+  a.download = (disp.match(/filename="([^"]+)"/) || [])[1] || "relatorio.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || !chamar || a.target || a.hasAttribute("download")) return;
+  const href = a.getAttribute("href");
+  if (/^(https?:|mailto:|blob:|#)/.test(href)) return;
+  e.preventDefault();
+  ir("GET", href);
+});
+
+document.addEventListener("submit", e => {
+  if (e.defaultPrevented || !chamar) return;  // ex.: o usuário respondeu "Cancelar" no confirm()
+  e.preventDefault();
+  const f = e.target;
+  const dados = new URLSearchParams(new FormData(f, e.submitter));
+  const acao = f.getAttribute("action") || atual;
+  if ((f.getAttribute("method") || "get").toLowerCase() === "get") {
+    const u = new URL(acao, "http://app" + atual);
+    u.search = dados.toString();
+    ir("GET", u.pathname + u.search);
+  } else {
+    ir("POST", acao, dados.toString(), "application/x-www-form-urlencoded");
+  }
+});
+
+window.addEventListener("popstate", () => chamar && ir("GET", location.hash.slice(1) || "/", "", "", false));
+
+iniciar().catch(e => {
+  console.error(e);
+  etapa("Não foi possível carregar o sistema: " + e.message + ". Recarregue a página.");
+});
+</script>
+</body>
+</html>

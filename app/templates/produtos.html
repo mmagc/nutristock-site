@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Produtos{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Produtos</h1>
+  <a class="botao primario" href="/produtos/novo">+ Novo produto</a>
+</div>
+<form class="filtro" method="get">
+  <input name="q" value="{{ q }}" placeholder="Buscar por nome, código ou código de barras" aria-label="Buscar">
+  <button>Buscar</button>
+</form>
+<table>
+  <thead><tr><th>Código</th><th>Produto</th><th>Categoria</th><th>Temperatura</th><th class="num">Preço</th>
+    <th class="num">Disponível</th><th class="num">Mínimo</th><th></th></tr></thead>
+  <tbody>
+  {% for p in produtos %}
+    <tr class="{% if not p.ativo %}inativo{% endif %}">
+      <td>{{ p.codigo }}</td><td>{{ p.nome }}{% if not p.ativo %} <small>(inativo)</small>{% endif %}<br><small class="sutil">EAN {{ p.ean or '-' }}</small></td>
+      <td>{{ p.categoria }}</td><td>{{ FAIXAS[p.faixa_temperatura] }}</td><td class="num">{{ p.preco|moeda }}</td>
+      <td class="num {% if saldos[p.id] < p.estoque_minimo %}texto-alerta{% endif %}">{{ saldos[p.id] }} {{ p.unidade }}</td>
+      <td class="num">{{ p.estoque_minimo }}</td>
+      <td class="acoes"><a href="/produtos/{{ p.id }}/editar">Editar</a>
+        <form method="post" action="/produtos/{{ p.id }}/ativo"><button class="link">{{ 'Inativar' if p.ativo else 'Reativar' }}</button></form></td>
+    </tr>
+  {% else %}<tr><td colspan="8" class="sutil">Nenhum produto encontrado.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

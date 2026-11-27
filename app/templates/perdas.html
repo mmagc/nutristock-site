@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Perdas{% endblock %}
+{% block conteudo %}
+<h1>Registrar perda</h1>
+<form method="post" action="/perdas" class="cartao formulario">
+  <label class="largo">Lote *
+    <select name="lote_id" required><option value="">Escolha...</option>
+      {% for l in lotes %}<option value="{{ l.id }}" {% if dados.lote_id == l.id|string %}selected{% endif %}>
+        {{ l.produto.nome }} · lote {{ l.numero }} · vence {{ l.validade|data }} · livre {{ l.livre }}</option>{% endfor %}
+    </select></label>
+  <label>Quantidade * <input name="quantidade" value="{{ dados.quantidade or '' }}" inputmode="numeric" required></label>
+  <label>Motivo *
+    <select name="motivo" required>{% for k, v in MOTIVOS.items() %}
+      <option value="{{ k }}" {% if dados.motivo == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+  <label class="largo">Observação <input name="observacao" value="{{ dados.observacao or '' }}" maxlength="200"></label>
+  <div class="botoes largo"><button class="primario">Registrar perda</button></div>
+</form>
+
+<h2>Últimas perdas</h2>
+<table>
+  <thead><tr><th>Data</th><th>Produto</th><th>Lote</th><th class="num">Qtd.</th><th>Motivo</th><th class="num">Valor</th><th>Responsável</th></tr></thead>
+  <tbody>{% for p in perdas %}
+    <tr><td>{{ p.data|datahora }}</td><td>{{ p.lote.produto.nome }}</td><td>{{ p.lote.numero }}</td><td class="num">{{ p.quantidade }}</td>
+      <td>{{ MOTIVOS[p.motivo] }}</td><td class="num">{{ (p.quantidade * p.lote.produto.preco)|moeda }}</td><td>{{ p.usuario.login if p.usuario else '-' }}</td></tr>
+  {% else %}<tr><td colspan="7" class="sutil">Nenhuma perda registrada.</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

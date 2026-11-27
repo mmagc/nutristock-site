@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block titulo %}Entrada de mercadoria{% endblock %}
+{% block conteudo %}
+<h1>Entrada de mercadoria</h1>
+<form method="post" class="cartao formulario">
+  <label class="largo">Produto * (código, nome ou leia o código de barras)
+    <input name="produto" list="lista-produtos" value="{{ dados.produto or '' }}" required autofocus autocomplete="off"></label>
+  <datalist id="lista-produtos">{% for p in produtos %}<option value="{{ p.codigo }} - {{ p.nome }}">{{ FAIXAS[p.faixa_temperatura] }}</option>{% endfor %}</datalist>
+  <label class="largo">Fornecedor *
+    <select name="fornecedor_id" required><option value="">Escolha...</option>
+      {% for f in fornecedores %}<option value="{{ f.id }}" {% if dados.fornecedor_id == f.id|string %}selected{% endif %}>{{ f.razao_social }}</option>{% endfor %}
+    </select></label>
+  <label>Nota fiscal <input name="nota_fiscal" value="{{ dados.nota_fiscal or '' }}"></label>
+  <label>Lote * <input name="numero_lote" value="{{ dados.numero_lote or '' }}" required></label>
+  <label>Fabricação * <input type="date" name="fabricacao" value="{{ dados.fabricacao or '' }}" required max="{{ hoje.isoformat() }}"></label>
+  <label>Validade * <input type="date" name="validade" value="{{ dados.validade or '' }}" required min="{{ hoje.isoformat() }}"></label>
+  <label>Quantidade * <input name="quantidade" value="{{ dados.quantidade or '' }}" inputmode="numeric" required></label>
+  <label>Temperatura medida (°C) <input name="temperatura" value="{{ dados.temperatura or '' }}" inputmode="decimal" placeholder="obrigatória para refrigerados e congelados"></label>
+  <div class="botoes largo"><button class="primario">Registrar entrada</button></div>
+  <p class="sutil largo">Refrigerados: 0 a 8 °C. Congelados: -18 °C ou menos. Fora da faixa, o lote fica em quarentena até a Qualidade avaliar.</p>
+</form>
+
+<h2>Últimas entradas</h2>
+<table>
+  <thead><tr><th>Data</th><th>Produto</th><th>Lote</th><th>Validade</th><th class="num">Qtd.</th><th class="num">Temp.</th><th>Situação</th></tr></thead>
+  <tbody>{% for l in ultimas %}
+    <tr><td>{{ l.data_entrada|datahora }}</td><td>{{ l.produto.nome }}</td><td><a href="/lotes/{{ l.id }}">{{ l.numero }}</a></td>
+      <td>{{ l.validade|data }}</td><td class="num">{{ l.quantidade_recebida }}</td>
+      <td class="num">{{ l.temperatura if l.temperatura is not none else '-' }}</td><td>{{ m.situacao(l.status) }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

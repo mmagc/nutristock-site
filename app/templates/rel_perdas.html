@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Perdas por período{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Perdas de {{ inicio|data }} a {{ fim|data }}</h1>
+  <div class="botoes nao-imprimir"><a class="botao" href="?inicio={{ inicio }}&fim={{ fim }}&formato=csv">Exportar Excel</a> <button onclick="window.print()">Imprimir / PDF</button></div>
+</div>
+<form class="filtro nao-imprimir" method="get">
+  <label>De <input type="date" name="inicio" value="{{ inicio }}"></label>
+  <label>Até <input type="date" name="fim" value="{{ fim }}"></label>
+  <button>Atualizar</button>
+</form>
+<div class="numeros">
+  {% for k, v in r.por_motivo.items() %}<div class="numero"><b>{{ v.valor|moeda }}</b> {{ MOTIVOS[k] }} ({{ v.quantidade }} un.)</div>{% endfor %}
+  <div class="numero n-erro"><b>{{ r.total|moeda }}</b> total perdido</div>
+</div>
+<table>
+  <thead><tr><th>Data</th><th>Produto</th><th>Lote</th><th class="num">Qtd.</th><th>Motivo</th><th class="num">Valor</th><th>Observação</th></tr></thead>
+  <tbody>{% for p in r.perdas %}
+    <tr><td>{{ p.data|datahora }}</td><td>{{ p.lote.produto.nome }}</td><td>{{ p.lote.numero }}</td><td class="num">{{ p.quantidade }}</td>
+      <td>{{ MOTIVOS[p.motivo] }}</td><td class="num">{{ (p.quantidade * p.lote.produto.preco)|moeda }}</td><td>{{ p.observacao }}</td></tr>
+  {% else %}<tr><td colspan="7" class="sutil">Nenhuma perda no período.</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Fornecedores{% endblock %}
+{% block conteudo %}
+<h1>Fornecedores</h1>
+<form method="post" action="/fornecedores" class="cartao formulario">
+  <h2 class="largo">{{ 'Editar fornecedor' if dados.fid else 'Novo fornecedor' }}</h2>
+  <input type="hidden" name="fid" value="{{ dados.fid or '' }}">
+  <label>CNPJ * <input name="cnpj" value="{{ dados.cnpj or '' }}" required placeholder="00.000.000/0000-00"></label>
+  <label class="largo">Razão social * <input name="razao_social" value="{{ dados.razao_social or '' }}" required></label>
+  <label class="largo">Contato <input name="contato" value="{{ dados.contato or '' }}" placeholder="E-mail ou telefone"></label>
+  <div class="botoes largo"><button class="primario">Salvar</button>{% if dados.fid %} <a href="/fornecedores">Cancelar</a>{% endif %}</div>
+</form>
+<table>
+  <thead><tr><th>CNPJ</th><th>Razão social</th><th>Contato</th><th></th></tr></thead>
+  <tbody>{% for f in fornecedores %}
+    <tr><td>{{ f.cnpj|doc }}</td><td>{{ f.razao_social }}</td><td>{{ f.contato }}</td><td><a href="?editar={{ f.id }}">Editar</a></td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

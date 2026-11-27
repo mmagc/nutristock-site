@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Clientes{% endblock %}
+{% block conteudo %}
+<h1>Clientes</h1>
+<form method="post" action="/clientes" class="cartao formulario">
+  <h2 class="largo">{{ 'Editar cliente' if dados.cid else 'Novo cliente' }}</h2>
+  <input type="hidden" name="cid" value="{{ dados.cid or '' }}">
+  <label>CPF ou CNPJ * <input name="documento" value="{{ dados.documento or '' }}" required></label>
+  <label class="largo">Nome * <input name="nome" value="{{ dados.nome or '' }}" required></label>
+  <label class="largo">Endereço de entrega <input name="endereco" value="{{ dados.endereco or '' }}"></label>
+  <label>Tipo
+    <select name="tipo">
+      <option value="varejo" {% if dados.tipo != 'restaurante' %}selected{% endif %}>Varejo</option>
+      <option value="restaurante" {% if dados.tipo == 'restaurante' %}selected{% endif %}>Restaurante</option>
+    </select></label>
+  <div class="botoes largo"><button class="primario">Salvar</button>{% if dados.cid %} <a href="/clientes">Cancelar</a>{% endif %}</div>
+  <p class="sutil largo">Dados pessoais de clientes pessoa física são usados só para venda e entrega (LGPD).</p>
+</form>
+<form class="filtro" method="get">
+  <input name="q" value="{{ q }}" placeholder="Buscar por nome ou CPF/CNPJ" aria-label="Buscar"><button>Buscar</button>
+</form>
+<table>
+  <thead><tr><th>CPF/CNPJ</th><th>Nome</th><th>Tipo</th><th>Endereço</th><th></th></tr></thead>
+  <tbody>{% for c in clientes %}
+    <tr><td>{{ c.documento|doc }}</td><td>{{ c.nome }}</td><td>{{ c.tipo|capitalize }}</td><td>{{ c.endereco }}</td><td><a href="?editar={{ c.id }}">Editar</a></td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block titulo %}Pedido {{ pedido.id }}{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Pedido {{ pedido.id }} · {{ pedido.cliente.nome }}</h1>
+  {{ m.situacao(pedido.status) }}
+</div>
+<section class="cartao">
+  <dl class="dados">
+    <dt>Cliente</dt><dd>{{ pedido.cliente.nome }} · {{ pedido.cliente.documento|doc }}</dd>
+    <dt>Entrega</dt><dd>{{ pedido.cliente.endereco or '-' }}</dd>
+    <dt>Criado em</dt><dd>{{ pedido.data|datahora }} por {{ pedido.usuario.login if pedido.usuario else '-' }}</dd>
+    {% if pedido.data_expedicao %}<dt>Expedido em</dt><dd>{{ pedido.data_expedicao|datahora }}</dd>{% endif %}
+  </dl>
+  <h2>Itens e lotes reservados (lista de separação)</h2>
+  <table>
+    <thead><tr><th>Produto</th><th>Lote</th><th>Validade</th><th class="num">Qtd.</th><th class="num">Preço</th><th class="num">Subtotal</th></tr></thead>
+    <tbody>{% for it in pedido.itens %}
+      <tr><td>{{ it.produto.codigo }} - {{ it.produto.nome }}</td><td><a href="/lotes/{{ it.lote.id }}">{{ it.lote.numero }}</a></td>
+        <td>{{ it.lote.validade|data }}</td><td class="num">{{ it.quantidade }} {{ it.produto.unidade }}</td>
+        <td class="num">{{ it.preco_unitario|moeda }}</td><td class="num">{{ (it.quantidade * it.preco_unitario)|moeda }}</td></tr>
+    {% endfor %}</tbody>
+    <tfoot><tr><td colspan="5"><b>Total</b></td><td class="num"><b>{{ pedido.total|moeda }}</b></td></tr></tfoot>
+  </table>
+  {% if pedido.status == 'reservado' %}
+  <div class="botoes">
+    {% if pode('expedicao') %}<form method="post" action="/pedidos/{{ pedido.id }}/expedir"><button class="primario">Marcar como expedido</button></form>{% endif %}
+    {% if pode('pedidos') %}<form method="post" action="/pedidos/{{ pedido.id }}/cancelar" onsubmit="return confirm('Cancelar o pedido {{ pedido.id }} e liberar a reserva?')"><button class="perigo">Cancelar pedido</button></form>{% endif %}
+    <button type="button" onclick="window.print()">Imprimir</button>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

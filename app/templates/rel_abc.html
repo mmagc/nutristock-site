@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Curva ABC{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Curva ABC de vendas · {{ inicio|data }} a {{ fim|data }}</h1>
+  <div class="botoes nao-imprimir"><a class="botao" href="?inicio={{ inicio }}&fim={{ fim }}&formato=csv">Exportar Excel</a> <button onclick="window.print()">Imprimir / PDF</button></div>
+</div>
+<form class="filtro nao-imprimir" method="get">
+  <label>De <input type="date" name="inicio" value="{{ inicio }}"></label>
+  <label>Até <input type="date" name="fim" value="{{ fim }}"></label>
+  <button>Atualizar</button>
+</form>
+<table>
+  <thead><tr><th>Classe</th><th>Produto</th><th class="num">Qtd. vendida</th><th class="num">Valor</th><th class="num">% do total</th><th class="num">% acumulado</th><th class="barra-col"></th></tr></thead>
+  <tbody>{% for l in linhas %}
+    <tr><td><span class="selo selo-classe-{{ l.classe }}">{{ l.classe }}</span></td><td>{{ l.produto.codigo }} - {{ l.produto.nome }}</td>
+      <td class="num">{{ l.quantidade }}</td><td class="num">{{ l.valor|moeda }}</td><td class="num">{{ l.percentual }}%</td><td class="num">{{ l.acumulado }}%</td>
+      <td class="barra-col"><span class="barra" style="width: {{ l.percentual }}%"></span></td></tr>
+  {% else %}<tr><td colspan="7" class="sutil">Nenhuma venda expedida no período.</td></tr>{% endfor %}</tbody>
+</table>
+<p class="sutil">Considera só pedidos expedidos. Classe A: produtos que formam os primeiros 80% do faturamento; B: até 95%; C: o restante.</p>
+{% endblock %}

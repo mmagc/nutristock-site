@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<div class="login">
+  <div class="login-marca">
+    <img src="/static/logo.svg" alt="" width="64" height="64">
+    <h1>Nutri<b>Stock</b></h1>
+    <p>Estoque por lote e validade · NutriDistri</p>
+  </div>
+  <form method="post" action="/login" class="cartao">
+    <label>Usuário <input name="login" value="{{ login or '' }}" autofocus required autocomplete="username" autocapitalize="none"></label>
+    <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+    <button class="primario bloco">Entrar</button>
+  </form>
+  <p class="rodape">Esqueceu a senha? Abra um chamado para a TI no GLPI.</p>
+</div>
+{% endblock %}

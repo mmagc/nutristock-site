@@ -1,0 +1,5 @@
+{% macro situacao(valor) -%}
+{%- set nomes = {'liberado': 'Liberado', 'quarentena': 'Quarentena', 'bloqueado': 'Bloqueado', 'vencido': 'Vencido',
+                 'reservado': 'Reservado', 'expedido': 'Expedido', 'cancelado': 'Cancelado'} -%}
+<span class="selo selo-{{ valor }}">{{ nomes.get(valor, valor) }}</span>
+{%- endmacro %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Posição de estoque{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Posição de estoque em {{ hoje|data }}</h1>
+  <div class="botoes nao-imprimir"><a class="botao" href="?formato=csv">Exportar Excel</a> <button onclick="window.print()">Imprimir / PDF</button></div>
+</div>
+<table>
+  <thead><tr><th>Código</th><th>Produto</th><th class="num">Físico</th><th class="num">Reservado</th><th class="num">Indisponível*</th>
+    <th class="num">Disponível</th><th class="num">Mínimo</th><th class="num">Valor</th></tr></thead>
+  <tbody>{% for l in linhas %}
+    <tr><td>{{ l.produto.codigo }}</td><td>{{ l.produto.nome }}</td><td class="num">{{ l.fisico }}</td><td class="num">{{ l.reservado }}</td>
+      <td class="num">{{ l.indisponivel }}</td>
+      <td class="num {% if l.disponivel < l.produto.estoque_minimo %}texto-alerta{% endif %}">{{ l.disponivel }}</td>
+      <td class="num">{{ l.produto.estoque_minimo }}</td><td class="num">{{ l.valor|moeda }}</td></tr>
+  {% endfor %}</tbody>
+  <tfoot><tr><td colspan="7"><b>Valor total em estoque</b></td><td class="num"><b>{{ total|moeda }}</b></td></tr></tfoot>
+</table>
+<p class="sutil">* Indisponível: saldo livre em lotes vencidos, bloqueados ou em quarentena.</p>
+{% endblock %}

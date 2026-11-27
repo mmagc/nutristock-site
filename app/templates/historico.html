@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Histórico{% endblock %}
+{% block conteudo %}
+<h1>Histórico de movimentações</h1>
+<form class="filtro" method="get">
+  <select name="tipo" aria-label="Tipo">
+    <option value="">Todos os tipos</option>
+    {% for k in ['entrada','reserva','expedicao','cancelamento','perda','bloqueio','liberacao','ajuste'] %}
+    <option value="{{ k }}" {% if tipo == k %}selected{% endif %}>{{ k|capitalize }}</option>{% endfor %}
+  </select><button>Filtrar</button>
+</form>
+<table>
+  <thead><tr><th>Data</th><th>Tipo</th><th>Produto / lote</th><th class="num">Qtd.</th><th>Descrição</th><th>Usuário</th></tr></thead>
+  <tbody>{% for mv in movs %}
+    <tr><td>{{ mv.data|datahora }}</td><td>{{ mv.tipo|capitalize }}</td>
+      <td>{% if mv.lote %}<a href="/lotes/{{ mv.lote.id }}">{{ mv.lote.produto.nome }} · {{ mv.lote.numero }}</a>{% else %}-{% endif %}</td>
+      <td class="num">{{ mv.quantidade }}</td><td>{{ mv.descricao }}</td><td>{{ mv.usuario.login if mv.usuario else '-' }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

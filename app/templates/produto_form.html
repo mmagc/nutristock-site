@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar produto' if produto else 'Novo produto' }}{% endblock %}
+{% block conteudo %}
+<h1>{{ 'Editar ' ~ produto.nome if produto else 'Novo produto' }}</h1>
+<form method="post" class="cartao formulario">
+  <label>Código * <input name="codigo" value="{{ dados.codigo or '' }}" required maxlength="20"></label>
+  <label class="largo">Nome * <input name="nome" value="{{ dados.nome or '' }}" required maxlength="120"></label>
+  <label>Código de barras (EAN) <input name="ean" value="{{ dados.ean or '' }}" inputmode="numeric" maxlength="14"></label>
+  <label>Categoria <input name="categoria" value="{{ dados.categoria or '' }}" maxlength="50"></label>
+  <label>Unidade <input name="unidade" value="{{ dados.unidade or 'UN' }}" maxlength="10"></label>
+  <label>Faixa de temperatura *
+    <select name="faixa_temperatura">{% for k, v in FAIXAS.items() %}
+      <option value="{{ k }}" {% if dados.faixa_temperatura == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select></label>
+  <label>Estoque mínimo * <input name="estoque_minimo" value="{{ dados.get('estoque_minimo', '0') }}" inputmode="numeric" required></label>
+  <label>Preço de venda (R$) * <input name="preco" value="{{ dados.preco or '' }}" inputmode="decimal" required placeholder="0,00"></label>
+  <div class="botoes largo"><button class="primario">Salvar</button> <a href="/produtos">Cancelar</a></div>
+</form>
+{% endblock %}
