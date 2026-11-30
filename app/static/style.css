@@ -104,7 +104,7 @@ tr.inativo td { color: var(--sutil); }
 /* ---------------------------------------------------------------- números do painel */
 .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
 .numero { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 14px 16px; color: var(--sutil);
-  box-shadow: var(--sombra); position: relative; overflow: hidden; font-size: .9rem; line-height: 1.35; }
+  box-shadow: var(--sombra); font-size: .9rem; line-height: 1.35; }
 .numero b { display: block; font-size: 1.7rem; line-height: 1.2; color: var(--texto); font-variant-numeric: tabular-nums; }
 .n-alerta { background: var(--amarelo-claro); border-color: #f0d68a; }
 .n-alerta b { color: #7a4e00; }
