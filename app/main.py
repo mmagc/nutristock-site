@@ -73,7 +73,8 @@ class SemPermissao(Exception):
 
 @app.exception_handler(NaoAutenticado)
 async def _nao_autenticado(request: Request, exc):
-    return RedirectResponse("/login", status_code=303)
+    # Quem chega pela raiz sem login vê a apresentação; as outras telas pedem login.
+    return RedirectResponse("/inicio" if request.url.path == "/" else "/login", status_code=303)
 
 
 @app.exception_handler(SemPermissao)
@@ -138,6 +139,11 @@ def para_data(texto):
         return date.fromisoformat(texto) if texto else None
     except ValueError:
         return None
+
+
+@app.get("/inicio", response_class=HTMLResponse)
+def inicio(request: Request):
+    return templates.TemplateResponse(request, "landing.html")
 
 
 @app.get("/login", response_class=HTMLResponse)

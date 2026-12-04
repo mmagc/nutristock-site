@@ -1,152 +1,192 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="js">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14532f">
-  <title>NutriStock</title>
+  <meta name="description" content="NutriStock: estoque de alimentos por lote e validade, com pedidos montados pela FEFO e rastreio do fornecedor ao cliente.">
+  <title>NutriStock · Estoque por lote e validade</title>
   <link rel="icon" href="app/static/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="app/static/style.css">
-  <style>
-    .carregando { min-height: 100vh; display: grid; place-content: center; text-align: center; gap: 14px; padding: 24px; }
-    .carregando img { margin: 0 auto; border-radius: 16px; box-shadow: 0 6px 20px rgba(20,83,47,.25); }
-    .carregando h1 { margin: 0; font-weight: 500; color: var(--verde-escuro); }
-    .carregando h1 b { color: var(--verde); }
-    .barra-carga { width: min(320px, 80vw); height: 6px; margin: 0 auto; border-radius: 3px; background: var(--borda); overflow: hidden; }
-    .barra-carga span { display: block; height: 100%; width: 40%; background: var(--verde); border-radius: 3px; animation: vai 1.2s ease-in-out infinite; }
-    @keyframes vai { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
-    @media (prefers-reduced-motion: reduce) { .barra-carga span { animation: none; width: 100%; } }
-    body.ocupado { cursor: progress; }
-  </style>
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+  <link rel="preload" href="app/static/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app/static/landing.css?v=6">
 </head>
 <body>
-<div class="carregando" role="status" aria-live="polite">
-  <img src="app/static/logo.svg" alt="" width="72" height="72">
-  <h1>Nutri<b>Stock</b></h1>
-  <div class="barra-carga"><span></span></div>
-  <p id="etapa">Baixando o Python para o navegador…</p>
-  <p class="sutil">Na primeira visita leva cerca de 20 segundos. Os dados ficam salvos neste navegador.</p>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="pagina">
+
+  <header class="bloco hero">
+    <div class="topo">
+      <a class="marca" href="#conteudo"><img src="app/static/logo.svg" alt="" width="36" height="36"><span>Nutri<b>Stock</b></span></a>
+      <nav aria-label="Seções">
+        <a href="#ganhos">Ganhos</a>
+        <a href="#perfis">Equipes</a>
+        <a href="#caminho">Como funciona</a>
+        <a href="#comecar">Começar</a>
+      </nav>
+      <a class="botao compacto" href="sistema.html">Abrir o sistema</a>
+    </div>
+
+    <div class="hero-grade" id="conteudo">
+      <div class="hero-texto">
+        <h1 class="entra" style="--i:0">Validade em dia. <span>Estoque sem perda.</span></h1>
+        <div class="perfis entra" style="--i:2">
+          <div class="rostos" aria-hidden="true"><span>Co</span><span>Ar</span><span>Ve</span><span>Qu</span><span>Di</span><span>Adm</span></div>
+          <p><b>6 perfis de acesso</b>cada equipe vê só o que precisa</p>
+        </div>
+        <p class="lead entra" style="--i:3">O NutriStock controla o estoque da sua distribuidora por lote e data de vencimento. Os pedidos saem dos lotes que vencem primeiro, o painel avisa antes do prazo e qualquer lote é rastreado do fornecedor ao cliente.</p>
+        <a class="botao entra" style="--i:4" href="sistema.html">Abrir o sistema
+          <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+
+      <div class="vitrine">
+        <div class="foto entra" style="--i:1"><img src="app/static/telas/02-painel.jpg" alt="Painel do NutriStock com lotes vencidos e a vencer, produtos abaixo do mínimo e pedidos aguardando expedição" width="744" height="846"></div>
+        <div class="flutua prazos entra" style="--i:3">
+          <small>Lotes por prazo de validade</small>
+          <strong>4 a vencer</strong>
+          <div class="barras" aria-hidden="true"><i style="--h:40%;--n:0"></i><i style="--h:40%;--n:1"></i><i style="--h:40%;--n:2"></i><i style="--h:80%;--n:3"></i></div>
+          <div class="rotulos" aria-hidden="true"><span>venc.</span><span>7 d</span><span>15 d</span><span>30 d</span></div>
+        </div>
+        <div class="flutua proximo entra" style="--i:5">
+          <small>Próximo lote a sair (FEFO)</small>
+          <strong>IOG-2604</strong>
+          <div class="trilho" aria-hidden="true"><i></i></div>
+          <em>vence em 5 dias, sai antes do IOG-2605</em>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="bloco" id="ganhos" aria-labelledby="t-ganhos">
+      <div class="cabeca">
+        <h2 id="t-ganhos" class="entra">O que a distribuidora ganha <span>com cada lote no lugar.</span></h2>
+        <div class="setas">
+          <button type="button" data-rolar="-1" aria-label="Ganhos anteriores"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-rolar="1" aria-label="Próximos ganhos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="trilha" tabindex="0" aria-label="Ganhos do NutriStock">
+        <article class="ganho entra" style="--i:0">
+          <div class="ganho-topo"><div class="icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Menos perda por vencimento</h3></div>
+          <p>O painel separa os lotes vencidos e os que vencem em 7, 15 e 30 dias. Dá tempo de vender antes do prazo.</p>
+          <div class="tela"><img src="app/static/telas/02-painel.jpg" alt="" loading="lazy" style="--foco:0 32%"></div>
+        </article>
+        <article class="ganho entra" style="--i:1">
+          <div class="ganho-topo"><div class="icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m15 17 2 2 4-4"/></svg></div><h3>Pedido sem escolher lote na mão</h3></div>
+          <p>A FEFO reserva primeiro o lote que vence primeiro. Lote bloqueado ou em quarentena fica de fora.</p>
+          <div class="tela"><img src="app/static/telas/04-novo-pedido.jpg" alt="" loading="lazy"></div>
+        </article>
+        <article class="ganho entra" style="--i:2">
+          <div class="ganho-topo"><div class="icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11 16.7 7M7.3 13l9.4 4"/></svg></div><h3>Recall em um clique</h3></div>
+          <p>A tela do lote mostra de qual fornecedor veio e para quais clientes foi. A qualidade bloqueia o lote ali mesmo.</p>
+          <div class="tela"><img src="app/static/telas/07-lote.jpg" alt="" loading="lazy" style="--foco:0 50%"></div>
+        </article>
+        <article class="ganho entra" style="--i:3">
+          <div class="ganho-topo"><div class="icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5V4a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 10v6"/></svg></div><h3>Cadeia fria conferida</h3></div>
+          <p>Na entrada, cada lote registra validade e temperatura. Fora da faixa do produto, vai para quarentena.</p>
+          <div class="tela"><img src="app/static/telas/03-entrada.jpg" alt="" loading="lazy"></div>
+        </article>
+        <article class="ganho entra" style="--i:4">
+          <div class="ganho-topo"><div class="icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Relatórios sem planilha</h3></div>
+          <p>Estoque, perdas por motivo e curva ABC prontos para abrir no Excel ou imprimir em PDF.</p>
+          <div class="tela"><img src="app/static/telas/08-curva-abc.jpg" alt="" loading="lazy"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloco versoes" id="perfis" aria-labelledby="t-perfis" style="margin-top:20px">
+      <div class="versoes-texto">
+        <h2 id="t-perfis" class="entra">Cada equipe no seu painel. <span>Do escritório ao armazém.</span></h2>
+        <p class="entra" style="--i:1">Cada pessoa entra com o próprio login e vê só as telas do seu trabalho. No celular, as tabelas viram cartões e o menu recolhe, para usar no meio do corredor.</p>
+        <ul class="lista">
+          <li class="entra" style="--i:2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Armazém:</b> entrada, expedição, perdas e inventário.</span></li>
+          <li class="entra" style="--i:3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Vendas:</b> clientes e pedidos, com o saldo livre na hora.</span></li>
+          <li class="entra" style="--i:4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Qualidade:</b> bloqueia e libera lotes, com o histórico de cada um.</span></li>
+          <li class="entra" style="--i:5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Diretoria:</b> estoque, perdas e curva ABC para decidir.</span></li>
+        </ul>
+        <a class="botao entra" style="--i:6" href="sistema.html">Abrir o sistema
+          <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="versoes-palco">
+        <div class="celular entra" aria-label="Painel do NutriStock no celular" role="img">
+          <div class="celular-tela">
+            <div class="cel-topo"><img src="app/static/logo.svg" alt="" width="24" height="24"><span>Nutri<b>Stock</b></span></div>
+            <div class="cel-corpo">
+              <p class="cel-titulo" style="--n:0">Painel · 06/11</p>
+              <div class="aviso vencido" style="--n:1"><b>Feijão Carioca 1 kg · FEI-2550</b><span>Vencido há 3 dias, fora das vendas</span></div>
+              <div class="aviso critico" style="--n:2"><b>Iogurte Natural 170 g · IOG-2604</b><span>Vence em 5 dias</span></div>
+              <div class="aviso atencao" style="--n:3"><b>Queijo Mussarela · MUS-2607</b><span>Vence em 12 dias</span></div>
+              <div class="aviso" style="--n:4"><b>Iogurte Natural 170 g · IOG-2606</b><span>Em quarentena: recebido a 12 °C</span></div>
+              <div class="aviso pedido" style="--n:5"><b>Pedido 4 · Padaria Pão Dourado</b><span>Reservado pela FEFO, aguardando expedição</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco dupla" id="caminho" aria-labelledby="t-caminho" style="margin-top:20px">
+      <figure class="citacao entra">
+        <blockquote>“Validade manda: toda tela e toda regra do NutriStock partem do lote e da data de vencimento.”</blockquote>
+        <figcaption><img src="app/static/logo.svg" alt="" width="40" height="40"><span><b>NutriStock</b>Estoque por lote e validade</span></figcaption>
+      </figure>
+      <div class="numeros entra" style="--i:1">
+        <h2 id="t-caminho">O caminho <span>de cada lote</span></h2>
+        <div class="medida" style="--c1:var(--verde-2);--c2:var(--menta-clara)"><div>Recebimento <span>lote, validade e temperatura</span></div><div class="trilho"><i style="--p:20%;--n:0"></i></div></div>
+        <div class="medida" style="--c1:var(--ambar);--c2:var(--ambar-claro)"><div>Estoque <span>alertas em 30, 15 e 7 dias</span></div><div class="trilho"><i style="--p:40%;--n:1"></i></div></div>
+        <div class="medida" style="--c1:var(--azul);--c2:var(--azul-claro)"><div>Pedido <span>a FEFO reserva o que vence antes</span></div><div class="trilho"><i style="--p:60%;--n:2"></i></div></div>
+        <div class="medida" style="--c1:var(--verde-2);--c2:var(--menta-clara)"><div>Expedição <span>baixa automática no estoque</span></div><div class="trilho"><i style="--p:80%;--n:3"></i></div></div>
+        <div class="medida" style="--c1:var(--verde);--c2:var(--salvia)"><div>Rastreio <span>do fornecedor a cada cliente</span></div><div class="trilho"><i style="--p:100%;--n:4"></i></div></div>
+      </div>
+    </section>
+
+    <section class="bloco fecho" id="comecar" aria-labelledby="t-fecho" style="margin-top:20px">
+      <div>
+        <h2 id="t-fecho" class="entra">Veja funcionando. <span>Comece hoje.</span></h2>
+        <p class="entra" style="--i:1">Entre no sistema e acompanhe lotes, pedidos, alertas e relatórios em um só lugar.</p>
+        <a class="botao claro entra" style="--i:2" href="sistema.html">Abrir o sistema
+          <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <ol class="passos entra" style="--i:2">
+        <li><b>Abra o painel</b><span>e veja os lotes que vencem nos próximos 30 dias.</span></li>
+        <li><b>Crie um pedido</b><span>e acompanhe a FEFO escolher os lotes sozinha.</span></li>
+        <li><b>Abra um lote</b><span>e siga de qual fornecedor veio e para quem foi.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>Nutri<b>Stock</b> · Estoque por lote e validade para distribuidoras de alimentos</span>
+    <span>© 2026 NutriStock</span>
+  </footer>
 </div>
+
 <script>
-// Roda o sistema NutriStock (FastAPI) inteiro no navegador, com o Pyodide.
-// Cada clique ou envio de formulário vira uma "requisição" entregue ao app Python por ponte.py, sem servidor.
-let py, chamar, atual = "/";
-const etapa = t => { const e = document.getElementById("etapa"); if (e) e.textContent = t; };
-const salvar = () => new Promise(r => py.FS.syncfs(false, r));
-const texto = async url => (await fetch(url)).text();
+(() => {
+  // Entradas animadas: o conteúdo é sempre visível; cada bloco toca sua entrada um pouco antes de chegar à tela.
+  const itens = document.querySelectorAll(".entra, .celular");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return ligarSetas();
+  const olho = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("visto"); olho.unobserve(e.target); }
+  }), { rootMargin: "0px 0px 15% 0px" });
+  itens.forEach(el => olho.observe(el));
+  ligarSetas();
 
-async function iniciar() {
-  py = await loadPyodide();
-  etapa("Instalando as bibliotecas…");
-  await py.loadPackage(["micropip", "sqlite3", "sqlalchemy", "jinja2", "pydantic", "bcrypt", "anyio"]);
-  await py.pyimport("micropip").install(["fastapi==0.115.12", "python-multipart==0.0.20", "itsdangerous==2.2.0"]);
-
-  etapa("Carregando o sistema…");
-  const arquivos = await (await fetch("manifest.json")).json();
-  await Promise.all(arquivos.map(async f => {
-    py.FS.mkdirTree("/home/pyodide/" + f.slice(0, f.lastIndexOf("/")));
-    py.FS.writeFile("/home/pyodide/" + f, await texto(f));
-  }));
-
-  // O banco fica no IndexedDB do navegador: sobrevive a recarregar a página.
-  py.FS.mkdirTree("/dados");
-  py.FS.mount(py.FS.filesystems.IDBFS, {}, "/dados");
-  await new Promise(r => py.FS.syncfs(true, r));
-
-  etapa("Preparando os dados de exemplo…");
-  await py.runPythonAsync(await texto("ponte.py"));
-  await salvar();
-  chamar = py.globals.get("chamar");
-  // A sessão (login) também sobrevive ao F5, enquanto a aba estiver aberta.
-  try {
-    py.globals.set("_salvo", sessionStorage.getItem("nutristock-sessao") || "{}");
-    py.runPython("import json; cookies.update(json.loads(_salvo))");
-  } catch (e) { /* sessionStorage bloqueado: só pede login de novo */ }
-  await ir("GET", location.hash.slice(1) || "/", "", "", false);
-}
-
-async function ir(metodo, url, corpo = "", tipo = "", empilhar = true) {
-  const u = new URL(url, "http://app" + atual);
-  document.body.classList.add("ocupado");
-  try {
-    const r = await chamar(metodo, u.pathname, u.search.slice(1), corpo, tipo);
-    const [status, local, ctype, disp, texto] = r.toJs();
-    r.destroy();
-    try { sessionStorage.setItem("nutristock-sessao", py.runPython("import json; json.dumps(cookies)")); } catch (e) {}
-    if (metodo === "POST") await salvar();
-    if (status >= 300 && status < 400 && local) return ir("GET", local, "", "", empilhar);
-    if (ctype.startsWith("text/csv")) return baixar(texto, ctype, disp);
-    atual = u.pathname + u.search;
-    if (empilhar) history.pushState(null, "", "#" + atual);
-    mostrar(texto);
-  } catch (e) {
-    console.error(e);
-    alert("Erro ao processar a página: " + e.message);
-  } finally {
-    document.body.classList.remove("ocupado");
+  function ligarSetas() {
+    const trilha = document.querySelector(".trilha");
+    const botoes = document.querySelectorAll("[data-rolar]");
+    if (!trilha) return;
+    const atualizar = () => {
+      botoes[0].disabled = trilha.scrollLeft < 8;
+      botoes[1].disabled = trilha.scrollLeft + trilha.clientWidth > trilha.scrollWidth - 8;
+    };
+    botoes.forEach(b => b.addEventListener("click", () => {
+      const passo = trilha.querySelector(".ganho").offsetWidth + 20;
+      trilha.scrollBy({ left: passo * Number(b.dataset.rolar), behavior: "smooth" });
+    }));
+    trilha.addEventListener("scroll", atualizar, { passive: true });
+    atualizar();
   }
-}
-
-function mostrar(html) {
-  const doc = new DOMParser().parseFromString(html.replaceAll('"/static/', '"app/static/'), "text/html");
-  document.title = doc.title;
-  // Usa o mesmo link de estilo (com a versão) que o base.html do app define: a versão fica num lugar só.
-  const estilo = doc.querySelector('link[rel="stylesheet"]');
-  const atualEstilo = document.querySelector('link[rel="stylesheet"]');
-  if (estilo && atualEstilo.getAttribute("href") !== estilo.getAttribute("href")) atualEstilo.href = estilo.getAttribute("href");
-  document.body.innerHTML = doc.body.innerHTML;
-  // Scripts colocados via innerHTML não rodam: recria cada um.
-  document.body.querySelectorAll("script").forEach(s => {
-    const novo = document.createElement("script");
-    novo.textContent = s.textContent;
-    s.replaceWith(novo);
-  });
-  window.scrollTo(0, 0);
-  document.querySelector("[autofocus]")?.focus();
-}
-
-function baixar(texto, tipo, disp) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
-  a.download = (disp.match(/filename="([^"]+)"/) || [])[1] || "relatorio.csv";
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
-const ocupado = () => document.body.classList.contains("ocupado");
-
-document.addEventListener("click", e => {
-  const a = e.target.closest("a[href]");
-  if (!a || !chamar || a.target || a.hasAttribute("download")) return;
-  const href = a.getAttribute("href");
-  if (/^(https?:|mailto:|blob:|#)/.test(href)) return;
-  e.preventDefault();
-  if (!ocupado()) ir("GET", href);
-});
-
-document.addEventListener("submit", e => {
-  if (e.defaultPrevented || !chamar) return;  // ex.: o usuário respondeu "Cancelar" no confirm()
-  e.preventDefault();
-  if (ocupado()) return;  // clique duplo: o primeiro envio ainda está sendo processado
-  const f = e.target;
-  const dados = new URLSearchParams(new FormData(f, e.submitter));
-  const acao = f.getAttribute("action") || atual;
-  if ((f.getAttribute("method") || "get").toLowerCase() === "get") {
-    const u = new URL(acao, "http://app" + atual);
-    u.search = dados.toString();
-    ir("GET", u.pathname + u.search);
-  } else {
-    ir("POST", acao, dados.toString(), "application/x-www-form-urlencoded");
-  }
-});
-
-window.addEventListener("popstate", () => chamar && ir("GET", location.hash.slice(1) || "/", "", "", false));
-
-iniciar().catch(e => {
-  console.error(e);
-  etapa("Não foi possível carregar o sistema: " + e.message + ". Recarregue a página.");
-});
+})();
 </script>
 </body>
 </html>
