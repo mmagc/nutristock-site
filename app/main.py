@@ -57,7 +57,16 @@ def datahora_br(d) -> str:
     return d.strftime("%d/%m/%Y %H:%M") if d else "-"
 
 
-templates.env.filters.update(moeda=moeda, data=data_br, datahora=datahora_br, doc=s.formatar_documento)
+def temperatura(t) -> str:
+    return "-" if t is None else f"{t:.1f}".replace(".", ",") + "\u00a0°C"
+
+
+def dias(n: int) -> str:
+    return f"{n} dia" if n == 1 else f"{n} dias"
+
+
+templates.env.filters.update(moeda=moeda, data=data_br, datahora=datahora_br, doc=s.formatar_documento,
+                             temperatura=temperatura, dias=dias)
 templates.env.globals.update(FAIXAS=s.FAIXAS, MOTIVOS=s.MOTIVOS_PERDA, STATUS_LOTE=s.STATUS_LOTE, PERFIS=PERFIS)
 
 

@@ -13,7 +13,7 @@
       <option value="varejo" {% if dados.tipo != 'restaurante' %}selected{% endif %}>Varejo</option>
       <option value="restaurante" {% if dados.tipo == 'restaurante' %}selected{% endif %}>Restaurante</option>
     </select></label>
-  <div class="botoes largo"><button class="primario">Salvar</button>{% if dados.cid %} <a href="/clientes">Cancelar</a>{% endif %}</div>
+  <div class="botoes largo"><button class="primario">Salvar</button>{% if dados.cid %} <a class="botao" href="/clientes">Cancelar</a>{% endif %}</div>
   <p class="sutil largo">Dados pessoais de clientes pessoa física são usados só para venda e entrega (LGPD).</p>
 </form>
 <form class="filtro" method="get">

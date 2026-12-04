@@ -14,6 +14,6 @@
     </select></label>
   <label>Estoque mínimo * <input name="estoque_minimo" value="{{ dados.get('estoque_minimo', '0') }}" inputmode="numeric" required></label>
   <label>Preço de venda (R$) * <input name="preco" value="{{ dados.preco or '' }}" inputmode="decimal" required placeholder="0,00"></label>
-  <div class="botoes largo"><button class="primario">Salvar</button> <a href="/produtos">Cancelar</a></div>
+  <div class="botoes largo"><button class="primario">Salvar</button> <a class="botao" href="/produtos">Cancelar</a></div>
 </form>
 {% endblock %}

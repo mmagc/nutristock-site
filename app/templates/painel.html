@@ -21,15 +21,15 @@
     <tbody>
     {% for a in alertas.vencidos %}
       <tr class="linha-critico"><td>{{ a.lote.produto.nome }}</td><td><a href="/lotes/{{ a.lote.id }}">{{ a.lote.numero }}</a></td>
-        <td>{{ a.lote.validade|data }}</td><td class="num">{{ a.lote.quantidade }}</td><td><b>Vencido há {{ a.dias }} dia(s)</b></td></tr>
+        <td>{{ a.lote.validade|data }}</td><td class="num">{{ a.lote.quantidade }}</td><td><b>Vencido há {{ a.dias|dias }}</b></td></tr>
     {% endfor %}
     {% for a in alertas.vencendo %}
       <tr class="linha-{{ a.nivel }}"><td>{{ a.lote.produto.nome }}</td><td><a href="/lotes/{{ a.lote.id }}">{{ a.lote.numero }}</a></td>
-        <td>{{ a.lote.validade|data }}</td><td class="num">{{ a.lote.quantidade }}</td><td>{{ a.dias }} dia(s)</td></tr>
+        <td>{{ a.lote.validade|data }}</td><td class="num">{{ a.lote.quantidade }}</td><td>{{ a.dias|dias }}</td></tr>
     {% endfor %}
     </tbody>
   </table>
-  <p class="legenda"><span class="cor cor-critico"></span> até 7 dias ou vencido · <span class="cor cor-atencao"></span> até 15 dias · <span class="cor cor-aviso"></span> até 30 dias</p>
+  <p class="legenda"><span><span class="cor cor-critico"></span>até 7 dias ou vencido</span><span><span class="cor cor-atencao"></span>até 15 dias</span><span><span class="cor cor-aviso"></span>até 30 dias</span></p>
 </section>
 
 <section class="cartao">
@@ -46,8 +46,8 @@
 
   {% if alertas.quarentena %}
   <h2>Em quarentena (aguardando a Qualidade)</h2>
-  <ul>{% for l in alertas.quarentena %}
-    <li><a href="/lotes/{{ l.id }}">{{ l.produto.nome }} · lote {{ l.numero }}</a> · recebido a {{ l.temperatura }} °C</li>
+  <ul class="lista-lotes">{% for l in alertas.quarentena %}
+    <li><a href="/lotes/{{ l.id }}">{{ l.produto.nome }} · lote {{ l.numero }}</a><span class="sutil">recebido a {{ l.temperatura|temperatura }}</span></li>
   {% endfor %}</ul>{% endif %}
 </section>
 </div>
@@ -58,7 +58,7 @@
   <table>
     <thead><tr><th>Nº</th><th>Cliente</th><th>Data</th><th class="num">Total</th></tr></thead>
     <tbody>{% for p in pendentes %}
-      <tr><td><a href="/pedidos/{{ p.id }}">{{ p.id }}</a></td><td>{{ p.cliente.nome }}</td><td>{{ p.data|datahora }}</td><td class="num">{{ p.total|moeda }}</td></tr>
+      <tr class="clicavel"><td><a href="/pedidos/{{ p.id }}">{{ p.id }}</a></td><td>{{ p.cliente.nome }}</td><td>{{ p.data|datahora }}</td><td class="num">{{ p.total|moeda }}</td></tr>
     {% endfor %}</tbody>
   </table>
 </section>

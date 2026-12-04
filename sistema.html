@@ -7,17 +7,7 @@
   <title>NutriStock</title>
   <link rel="icon" href="app/static/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="app/static/style.css">
-  <style>
-    .carregando { min-height: 100vh; display: grid; place-content: center; text-align: center; gap: 14px; padding: 24px; }
-    .carregando img { margin: 0 auto; border-radius: 16px; box-shadow: 0 6px 20px rgba(20,83,47,.25); }
-    .carregando h1 { margin: 0; font-weight: 500; color: var(--verde-escuro); }
-    .carregando h1 b { color: var(--verde); }
-    .barra-carga { width: min(320px, 80vw); height: 6px; margin: 0 auto; border-radius: 3px; background: var(--borda); overflow: hidden; }
-    .barra-carga span { display: block; height: 100%; width: 40%; background: var(--verde); border-radius: 3px; animation: vai 1.2s ease-in-out infinite; }
-    @keyframes vai { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
-    @media (prefers-reduced-motion: reduce) { .barra-carga span { animation: none; width: 100%; } }
-    body.ocupado { cursor: progress; }
-  </style>
+  <link rel="stylesheet" href="carregador.css">
   <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
 </head>
 <body>
@@ -25,129 +15,9 @@
   <img src="app/static/logo.svg" alt="" width="72" height="72">
   <h1>Nutri<b>Stock</b></h1>
   <div class="barra-carga"><span></span></div>
-  <p id="etapa">Baixando o Python para o navegador…</p>
-  <p class="sutil">Na primeira visita leva cerca de 20 segundos. Os dados ficam salvos neste navegador.</p>
+  <p id="etapa">Preparando o sistema…</p>
+  <p class="sutil">Na primeira visita pode levar alguns segundos.</p>
 </div>
-<script>
-// Roda o sistema NutriStock (FastAPI) inteiro no navegador, com o Pyodide.
-// Cada clique ou envio de formulário vira uma "requisição" entregue ao app Python por ponte.py, sem servidor.
-let py, chamar, atual = "/";
-const etapa = t => { const e = document.getElementById("etapa"); if (e) e.textContent = t; };
-const salvar = () => new Promise(r => py.FS.syncfs(false, r));
-const texto = async url => (await fetch(url)).text();
-
-async function iniciar() {
-  py = await loadPyodide();
-  etapa("Instalando as bibliotecas…");
-  await py.loadPackage(["micropip", "sqlite3", "sqlalchemy", "jinja2", "pydantic", "bcrypt", "anyio"]);
-  await py.pyimport("micropip").install(["fastapi==0.115.12", "python-multipart==0.0.20", "itsdangerous==2.2.0"]);
-
-  etapa("Carregando o sistema…");
-  const arquivos = await (await fetch("manifest.json")).json();
-  await Promise.all(arquivos.map(async f => {
-    py.FS.mkdirTree("/home/pyodide/" + f.slice(0, f.lastIndexOf("/")));
-    py.FS.writeFile("/home/pyodide/" + f, await texto(f));
-  }));
-
-  // O banco fica no IndexedDB do navegador: sobrevive a recarregar a página.
-  py.FS.mkdirTree("/dados");
-  py.FS.mount(py.FS.filesystems.IDBFS, {}, "/dados");
-  await new Promise(r => py.FS.syncfs(true, r));
-
-  etapa("Preparando os dados de exemplo…");
-  await py.runPythonAsync(await texto("ponte.py"));
-  await salvar();
-  chamar = py.globals.get("chamar");
-  // A sessão (login) também sobrevive ao F5, enquanto a aba estiver aberta.
-  try {
-    py.globals.set("_salvo", sessionStorage.getItem("nutristock-sessao") || "{}");
-    py.runPython("import json; cookies.update(json.loads(_salvo))");
-  } catch (e) { /* sessionStorage bloqueado: só pede login de novo */ }
-  await ir("GET", location.hash.slice(1) || "/", "", "", false);
-}
-
-async function ir(metodo, url, corpo = "", tipo = "", empilhar = true) {
-  const u = new URL(url, "http://app" + atual);
-  document.body.classList.add("ocupado");
-  try {
-    const r = await chamar(metodo, u.pathname, u.search.slice(1), corpo, tipo);
-    const [status, local, ctype, disp, texto] = r.toJs();
-    r.destroy();
-    try { sessionStorage.setItem("nutristock-sessao", py.runPython("import json; json.dumps(cookies)")); } catch (e) {}
-    if (metodo === "POST") await salvar();
-    // Sem login, a raiz manda para a apresentação; aqui o visitante já veio dela, então vai direto ao login.
-    if (status >= 300 && status < 400 && local) return ir("GET", local === "/inicio" ? "/login" : local, "", "", empilhar);
-    if (ctype.startsWith("text/csv")) return baixar(texto, ctype, disp);
-    atual = u.pathname + u.search;
-    if (empilhar) history.pushState(null, "", "#" + atual);
-    mostrar(texto);
-  } catch (e) {
-    console.error(e);
-    alert("Erro ao processar a página: " + e.message);
-  } finally {
-    document.body.classList.remove("ocupado");
-  }
-}
-
-function mostrar(html) {
-  const doc = new DOMParser().parseFromString(html.replaceAll('"/static/', '"app/static/'), "text/html");
-  document.title = doc.title;
-  // Usa o mesmo link de estilo (com a versão) que o base.html do app define: a versão fica num lugar só.
-  const estilo = doc.querySelector('link[rel="stylesheet"]');
-  const atualEstilo = document.querySelector('link[rel="stylesheet"]');
-  if (estilo && atualEstilo.getAttribute("href") !== estilo.getAttribute("href")) atualEstilo.href = estilo.getAttribute("href");
-  document.body.innerHTML = doc.body.innerHTML;
-  // Scripts colocados via innerHTML não rodam: recria cada um.
-  document.body.querySelectorAll("script").forEach(s => {
-    const novo = document.createElement("script");
-    novo.textContent = s.textContent;
-    s.replaceWith(novo);
-  });
-  window.scrollTo(0, 0);
-  document.querySelector("[autofocus]")?.focus();
-}
-
-function baixar(texto, tipo, disp) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
-  a.download = (disp.match(/filename="([^"]+)"/) || [])[1] || "relatorio.csv";
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
-const ocupado = () => document.body.classList.contains("ocupado");
-
-document.addEventListener("click", e => {
-  const a = e.target.closest("a[href]");
-  if (!a || !chamar || a.target || a.hasAttribute("download")) return;
-  const href = a.getAttribute("href");
-  if (/^(https?:|mailto:|blob:|#)/.test(href)) return;
-  e.preventDefault();
-  if (!ocupado()) ir("GET", href);
-});
-
-document.addEventListener("submit", e => {
-  if (e.defaultPrevented || !chamar) return;  // ex.: o usuário respondeu "Cancelar" no confirm()
-  e.preventDefault();
-  if (ocupado()) return;  // clique duplo: o primeiro envio ainda está sendo processado
-  const f = e.target;
-  const dados = new URLSearchParams(new FormData(f, e.submitter));
-  const acao = f.getAttribute("action") || atual;
-  if ((f.getAttribute("method") || "get").toLowerCase() === "get") {
-    const u = new URL(acao, "http://app" + atual);
-    u.search = dados.toString();
-    ir("GET", u.pathname + u.search);
-  } else {
-    ir("POST", acao, dados.toString(), "application/x-www-form-urlencoded");
-  }
-});
-
-window.addEventListener("popstate", () => chamar && ir("GET", location.hash.slice(1) || "/", "", "", false));
-
-iniciar().catch(e => {
-  console.error(e);
-  etapa("Não foi possível carregar o sistema: " + e.message + ". Recarregue a página.");
-});
-</script>
+<script src="carregador.js"></script>
 </body>
 </html>

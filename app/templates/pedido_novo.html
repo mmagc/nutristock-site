@@ -12,15 +12,15 @@
     <thead><tr><th>Produto (código, nome ou código de barras)</th><th class="num">Quantidade</th></tr></thead>
     <tbody>
     {% for produto, qtd in dados.linhas %}
-      <tr><td><input name="produto" list="lista-produtos" value="{{ produto }}" autocomplete="off" aria-label="Produto"></td>
+      <tr><td><input name="produto" list="lista-produtos" value="{{ produto }}" autocomplete="off" aria-label="Produto" placeholder="Código ou nome do produto"></td>
         <td><input name="quantidade" value="{{ qtd }}" inputmode="numeric" class="qtd" aria-label="Quantidade"></td></tr>
     {% endfor %}
     </tbody>
   </table>
   <datalist id="lista-produtos">{% for p in produtos %}<option value="{{ p.codigo }} - {{ p.nome }}"></option>{% endfor %}</datalist>
-  <p><button type="button" class="link" onclick="maisLinha()">+ adicionar linha</button></p>
+  <p><button type="button" class="fantasma" onclick="maisLinha()">+ Adicionar produto</button></p>
   <p class="sutil">O sistema reserva automaticamente dos lotes que vencem primeiro (FEFO). Lotes vencidos, bloqueados ou em quarentena não são usados.</p>
-  <div class="botoes"><button class="primario">Confirmar pedido</button> <a href="/pedidos">Cancelar</a></div>
+  <div class="botoes"><button class="primario">Confirmar pedido</button> <a class="botao" href="/pedidos">Cancelar</a></div>
 </form>
 <script>
   function maisLinha() {

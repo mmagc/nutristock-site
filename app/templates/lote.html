@@ -15,7 +15,7 @@
     <dt>Fornecedor (origem)</dt><dd>{{ lote.fornecedor.razao_social }} · CNPJ {{ lote.fornecedor.cnpj|doc }}</dd>
     <dt>Nota fiscal</dt><dd>{{ lote.nota_fiscal or '-' }}</dd>
     <dt>Fabricação / validade</dt><dd>{{ lote.fabricacao|data }} / <b>{{ lote.validade|data }}</b></dd>
-    <dt>Temperatura no recebimento</dt><dd>{{ lote.temperatura ~ ' °C' if lote.temperatura is not none else '-' }}</dd>
+    <dt>Temperatura no recebimento</dt><dd>{{ lote.temperatura|temperatura }}</dd>
     <dt>Recebido</dt><dd>{{ lote.quantidade_recebida }} {{ lote.produto.unidade }} em {{ lote.data_entrada|datahora }}</dd>
     <dt>Saldo físico / reservado / livre</dt><dd>{{ lote.quantidade }} / {{ lote.reservado }} / {{ lote.livre }}</dd>
   </dl>

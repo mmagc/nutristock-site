@@ -27,7 +27,7 @@
   <tbody>{% for l in ultimas %}
     <tr><td>{{ l.data_entrada|datahora }}</td><td>{{ l.produto.nome }}</td><td><a href="/lotes/{{ l.id }}">{{ l.numero }}</a></td>
       <td>{{ l.validade|data }}</td><td class="num">{{ l.quantidade_recebida }}</td>
-      <td class="num">{{ l.temperatura if l.temperatura is not none else '-' }}</td><td>{{ m.situacao(l.status) }}</td></tr>
+      <td class="num">{{ l.temperatura|temperatura }}</td><td>{{ m.situacao(l.status) }}</td></tr>
   {% endfor %}</tbody>
 </table>
 {% endblock %}

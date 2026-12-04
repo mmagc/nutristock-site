@@ -19,5 +19,8 @@ ConvertTo-Json @($arquivos) | Set-Content (Join-Path $aqui "manifest.json") -Enc
 # A apresentação é o mesmo landing.html do servidor, com os caminhos do site.
 $landing = Get-Content (Join-Path $destino "templates\landing.html") -Raw -Encoding utf8
 $landing = $landing.Replace('"/static/', '"app/static/').Replace('href="/login"', 'href="sistema.html"')
+# ...e já carrega o Python em segundo plano (carregador.js), para o sistema abrir rápido no clique.
+$landing = $landing.Replace('</head>', "  <link rel=`"stylesheet`" href=`"carregador.css`">`n</head>")
+$landing = $landing.Replace('</body>', "<script src=`"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js`" defer></script>`n<script src=`"carregador.js`" defer></script>`n</body>")
 [IO.File]::WriteAllText((Join-Path $aqui "index.html"), $landing, (New-Object Text.UTF8Encoding $false))
 "{0} arquivos copiados; index.html gerado" -f $arquivos.Count
