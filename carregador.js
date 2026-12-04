@@ -68,6 +68,9 @@ function mostrar(html) {
   const atualEstilo = document.querySelector('link[rel="stylesheet"]');
   if (estilo && atualEstilo.getAttribute("href") !== estilo.getAttribute("href")) atualEstilo.href = estilo.getAttribute("href");
   document.body.innerHTML = doc.body.innerHTML;
+  // O base.html marca <html class="js"> num script do <head>, que aqui não roda (só o <body> é trocado).
+  // Sem essa classe o CSS deixa o menu do celular sempre aberto e o botão ☰ não faz nada.
+  document.documentElement.classList.add("js");
   ativo = true;
   // Scripts colocados via innerHTML não rodam: recria cada um.
   document.body.querySelectorAll("script").forEach(s => {
