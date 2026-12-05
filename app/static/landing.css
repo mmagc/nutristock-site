@@ -13,7 +13,7 @@
 
 :root {
   --fundo: #c9d2c3; --painel: #eef1ea; --salvia: #e1e7d8; --salvia-forte: #d3dcc8;
-  --verde: #14532f; --verde-2: #1f7a4d; --menta: #a6e8bf; --menta-clara: #dcf3e4;
+  --verde: #0d3d22; --verde-2: #17603c; --menta: #a6e8bf; --menta-clara: #dcf3e4;
   --tinta: #15241b; --texto: #3a4a40; --musgo: #4f6556; --linha: #cfd8c8;
   --ambar: #b97a0c; --ambar-claro: #f6e7c4; --azul: #1c5fa6; --azul-claro: #d6e4f3;
   --vermelho: #b42318; --vermelho-claro: #fbe1de;
@@ -44,7 +44,7 @@ p { margin: 0; text-wrap: pretty; }
   transition: background .25s, transform .25s var(--saida), box-shadow .25s; box-shadow: 0 0.5rem 1.125rem -0.625rem rgba(10, 20, 14, .45); }
 .botao .seta { width: 2.375rem; height: 2.375rem; border-radius: 50%; background: #fff; color: var(--verde); display: grid; place-items: center;
   transition: transform .35s var(--saida); }
-.botao:hover { background: #0f4425; transform: translateY(-1px); }
+.botao:hover { background: #092f1a; transform: translateY(-1px); }
 .botao:hover .seta { transform: translateX(0.1875rem) rotate(-45deg); }
 .botao.claro { background: var(--menta); color: var(--verde); box-shadow: none; }
 .botao.claro .seta { background: var(--verde); color: #fff; }

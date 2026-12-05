@@ -14,7 +14,7 @@
 
 :root {
   --fundo: #f3f5f2; --cartao: #ffffff; --texto: #1b2620; --sutil: #5d6a62; --borda: #dde3dd; --borda-forte: #c5cec6;
-  --verde: #1f7a4d; --verde-escuro: #14532f; --verde-claro: #e4f4ea; --verde-medio: #a6e8bf;
+  --verde: #17603c; --verde-escuro: #0d3d22; --verde-claro: #e4f4ea; --verde-medio: #a6e8bf;
   --amarelo: #9a6200; --amarelo-claro: #fff3d1; --amarelo-suave: #fffae8;
   --vermelho: #b42318; --vermelho-claro: #fde8e6;
   --azul: #1c5fa6;
@@ -35,7 +35,7 @@ h2 { font-size: 1.08rem; margin: 0 0 12px; letter-spacing: -.01em; }
 img { max-width: 100%; }
 
 /* ---------------------------------------------------------------- cabeçalho */
-.topo { background: linear-gradient(120deg, #14532f, #1d6b43); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); position: sticky; top: 0; z-index: 10; }
+.topo { background: linear-gradient(120deg, #0d3d22, #125035); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); position: sticky; top: 0; z-index: 10; }
 .topo a { color: #fff; text-decoration: none; }
 .topo-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; }
