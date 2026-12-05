@@ -17,6 +17,8 @@
   /* cor principal (marrom claro); os nomes "verde" ficaram por compatibilidade */
   --verde: #8b5e3c; --verde-escuro: #6b4428; --verde-claro: #f5ece2; --verde-medio: #f0d9bd;
   /* verde só para o que significa "tudo certo" (lote liberado, mensagem de sucesso) */
+  /* secundária: verde-sálvia suave */
+  --salvia: #6f8f66; --salvia-media: #c5d8b9; --salvia-clara: #edf3e8;
   --ok: #17603c; --ok-escuro: #0d3d22; --ok-claro: #e4f4ea;
   --amarelo: #9a6200; --amarelo-claro: #fff3d1; --amarelo-suave: #fffae8;
   --vermelho: #b42318; --vermelho-claro: #fde8e6;
@@ -30,7 +32,7 @@ body { margin: 0; font: 500 15px/1.55 "Manrope", system-ui, -apple-system, "Sego
 a { color: var(--verde); text-decoration: none; }
 a:hover { color: var(--verde-escuro); }
 td a { font-weight: 700; }
-::selection { background: var(--verde-medio); color: var(--verde-escuro); }
+::selection { background: var(--salvia-media); color: var(--verde-escuro); }
 :focus-visible { outline: 3px solid rgba(139, 94, 60, .45); outline-offset: 2px; }
 h1 { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.8rem); line-height: 1.2; margin: 0 0 20px; letter-spacing: -.025em; color: var(--verde-escuro); }
 h2 { font-size: 1.08rem; margin: 0 0 12px; letter-spacing: -.01em; }
@@ -44,7 +46,7 @@ img { max-width: 100%; }
 .marca { display: inline-flex; align-items: center; gap: 10px; }
 .marca img { display: block; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 .marca-nome { font-size: 1.25rem; font-weight: 500; letter-spacing: -.01em; }
-.marca-nome b { font-weight: 800; color: var(--verde-medio); }
+.marca-nome b { font-weight: 800; color: var(--salvia-media); }
 .menu-botao { display: none; }
 
 .menu-links { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -53,7 +55,7 @@ img { max-width: 100%; }
 .menu-links a.ativo { background: #fff; color: var(--verde-escuro); font-weight: 600; }
 
 .quem { display: flex; align-items: center; gap: 10px; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--verde-medio); color: var(--verde-escuro); font-weight: 700; flex: none; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--salvia-media); color: #3d5636; font-weight: 700; flex: none; }
 .quem-texto { display: flex; flex-direction: column; line-height: 1.2; font-size: .85rem; min-width: 0; }
 .quem-texto b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
 .quem-texto small { opacity: .8; }
@@ -92,7 +94,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; }
 .grade-painel { grid-template-columns: 1fr; }
 @media (min-width: 1000px) { .grade-painel { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .atalho { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-.atalho:hover { border-color: var(--verde); transform: translateY(-2px); }
+.atalho:hover { border-color: var(--salvia); transform: translateY(-2px); }
 .atalho h2 { color: var(--verde-escuro); }
 .atalho p { margin: 0; color: var(--sutil); }
 .sutil { color: var(--sutil); }
@@ -146,7 +148,7 @@ tr.inativo td { color: var(--sutil); }
 .cor-atencao { background: #f0d68a; }
 .cor-aviso { background: #f6e9b8; }
 .barra-col { width: 22%; }
-.barra { display: block; height: 10px; background: var(--verde); border-radius: 4px; min-width: 2px; margin-top: 6px; }
+.barra { display: block; height: 10px; background: var(--salvia); border-radius: 4px; min-width: 2px; margin-top: 6px; }
 
 /* ---------------------------------------------------------------- mensagens */
 .msg { padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-weight: 500; border: 1px solid transparent; }
@@ -278,7 +280,7 @@ dl.dados dd { margin: 0; overflow-wrap: anywhere; }
   border-radius: 999px; color: var(--verde-escuro); font-weight: 600; text-decoration: none; }
 .voltar:hover { background: var(--verde-claro); }
 tr.clicavel { cursor: pointer; }
-tr.clicavel:hover td { background: var(--verde-claro); }
+tr.clicavel:hover td { background: var(--salvia-clara); }
 tr.clicavel[class*="linha-"]:hover td { filter: brightness(.97); }
 
 @media print {
