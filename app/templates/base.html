@@ -63,6 +63,23 @@
   {% block conteudo %}{% endblock %}
 </main>
 <script>
+  // Menu do celular: fecha ao tocar fora dele ou ao apertar Esc.
+  // Registra uma vez só: no site estático a página não recarrega entre telas.
+  if (!window.nsMenuFecha) {
+    window.nsMenuFecha = function () {
+      const topo = document.getElementById('topo');
+      if (!topo) return;
+      topo.classList.remove('aberto');
+      const b = topo.querySelector('.menu-botao');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    };
+    document.addEventListener('click', function (e) {
+      const topo = document.getElementById('topo');
+      if (topo && !topo.contains(e.target)) window.nsMenuFecha();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.nsMenuFecha(); });
+  }
+
   // Em telas pequenas, cada linha de tabela vira um cartão: cada célula ganha o nome da sua coluna.
   document.querySelectorAll('main table:not(.sem-cartao)').forEach(function (tabela) {
     const nomes = Array.from(tabela.querySelectorAll('thead th')).map(function (th) { return th.textContent.trim(); });
