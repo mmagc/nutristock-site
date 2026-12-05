@@ -17,12 +17,13 @@
   /* cor principal (marrom claro); os nomes "verde" ficaram por compatibilidade */
   --verde: #8b5e3c; --verde-escuro: #6b4428; --verde-claro: #f5ece2; --verde-medio: #f0d9bd;
   /* verde só para o que significa "tudo certo" (lote liberado, mensagem de sucesso) */
-  /* secundária: verde-sálvia suave */
-  --salvia: #6f8f66; --salvia-media: #c5d8b9; --salvia-clara: #edf3e8;
-  --ok: #17603c; --ok-escuro: #0d3d22; --ok-claro: #e4f4ea;
+  /* paleta: caramelo (principal) · verde claro (secundária, só tons claros) · azul-ardósia (complementar) · mostarda e terracota (alertas) */
+  --salvia-media: #c9dcbc; --salvia-clara: #eef4e9;
+  --acento: #4f7389; --acento-claro: #e2eaef;
+  --ok: #5c4630; --ok-escuro: #4a3826; --ok-claro: #e6f0de;
   --amarelo: #9a6200; --amarelo-claro: #fff3d1; --amarelo-suave: #fffae8;
-  --vermelho: #b42318; --vermelho-claro: #fde8e6;
-  --azul: #1c5fa6;
+  --vermelho: #a3412b; --vermelho-claro: #fde8e6;
+  --azul: #4f7389;
   --raio: 12px; --sombra: 0 1px 2px rgba(40, 28, 18, .06), 0 2px 8px rgba(40, 28, 18, .05);
 }
 
@@ -55,7 +56,7 @@ img { max-width: 100%; }
 .menu-links a.ativo { background: #fff; color: var(--verde-escuro); font-weight: 600; }
 
 .quem { display: flex; align-items: center; gap: 10px; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--salvia-media); color: #3d5636; font-weight: 700; flex: none; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--salvia-media); color: var(--verde-escuro); font-weight: 700; flex: none; }
 .quem-texto { display: flex; flex-direction: column; line-height: 1.2; font-size: .85rem; min-width: 0; }
 .quem-texto b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
 .quem-texto small { opacity: .8; }
@@ -94,7 +95,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; }
 .grade-painel { grid-template-columns: 1fr; }
 @media (min-width: 1000px) { .grade-painel { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .atalho { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-.atalho:hover { border-color: var(--salvia); transform: translateY(-2px); }
+.atalho:hover { border-color: var(--acento); transform: translateY(-2px); }
 .atalho h2 { color: var(--verde-escuro); }
 .atalho p { margin: 0; color: var(--sutil); }
 .sutil { color: var(--sutil); }
@@ -148,11 +149,11 @@ tr.inativo td { color: var(--sutil); }
 .cor-atencao { background: #f0d68a; }
 .cor-aviso { background: #f6e9b8; }
 .barra-col { width: 22%; }
-.barra { display: block; height: 10px; background: var(--salvia); border-radius: 4px; min-width: 2px; margin-top: 6px; }
+.barra { display: block; height: 10px; background: var(--acento); border-radius: 4px; min-width: 2px; margin-top: 6px; }
 
 /* ---------------------------------------------------------------- mensagens */
 .msg { padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-weight: 500; border: 1px solid transparent; }
-.msg-ok { background: var(--ok-claro); color: var(--ok-escuro); border-color: #bfe3cd; }
+.msg-ok { background: var(--ok-claro); color: var(--ok-escuro); border-color: #cfe2c2; }
 .msg-alerta { background: var(--amarelo-claro); color: #6e4600; border-color: #f0d68a; }
 .msg-erro { background: var(--vermelho-claro); color: var(--vermelho); border-color: #f5c2bd; }
 
