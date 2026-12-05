@@ -13,12 +13,15 @@
 }
 
 :root {
-  --fundo: #f3f5f2; --cartao: #ffffff; --texto: #1b2620; --sutil: #5d6a62; --borda: #dde3dd; --borda-forte: #c5cec6;
-  --verde: #17603c; --verde-escuro: #0d3d22; --verde-claro: #e4f4ea; --verde-medio: #a6e8bf;
+  --fundo: #f6f2ed; --cartao: #ffffff; --texto: #2a2019; --sutil: #6b5e53; --borda: #e6ddd3; --borda-forte: #d0c3b6;
+  /* cor principal (marrom claro); os nomes "verde" ficaram por compatibilidade */
+  --verde: #8b5e3c; --verde-escuro: #6b4428; --verde-claro: #f5ece2; --verde-medio: #f0d9bd;
+  /* verde só para o que significa "tudo certo" (lote liberado, mensagem de sucesso) */
+  --ok: #17603c; --ok-escuro: #0d3d22; --ok-claro: #e4f4ea;
   --amarelo: #9a6200; --amarelo-claro: #fff3d1; --amarelo-suave: #fffae8;
   --vermelho: #b42318; --vermelho-claro: #fde8e6;
   --azul: #1c5fa6;
-  --raio: 12px; --sombra: 0 1px 2px rgba(20, 40, 28, .06), 0 2px 8px rgba(20, 40, 28, .05);
+  --raio: 12px; --sombra: 0 1px 2px rgba(40, 28, 18, .06), 0 2px 8px rgba(40, 28, 18, .05);
 }
 
 * { box-sizing: border-box; }
@@ -28,14 +31,14 @@ a { color: var(--verde); text-decoration: none; }
 a:hover { color: var(--verde-escuro); }
 td a { font-weight: 700; }
 ::selection { background: var(--verde-medio); color: var(--verde-escuro); }
-:focus-visible { outline: 3px solid rgba(31, 122, 77, .45); outline-offset: 2px; }
+:focus-visible { outline: 3px solid rgba(139, 94, 60, .45); outline-offset: 2px; }
 h1 { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.8rem); line-height: 1.2; margin: 0 0 20px; letter-spacing: -.025em; color: var(--verde-escuro); }
 h2 { font-size: 1.08rem; margin: 0 0 12px; letter-spacing: -.01em; }
 .cartao h2 + h2, .cartao table + h2, .cartao .rolagem + h2 { margin-top: 24px; }
 img { max-width: 100%; }
 
 /* ---------------------------------------------------------------- cabeçalho */
-.topo { background: linear-gradient(120deg, #0d3d22, #125035); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); position: sticky; top: 0; z-index: 10; }
+.topo { background: linear-gradient(120deg, #8b5e3c, #a3754d); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); position: sticky; top: 0; z-index: 10; }
 .topo a { color: #fff; text-decoration: none; }
 .topo-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; }
@@ -102,10 +105,10 @@ table { width: 100%; border-collapse: separate; border-spacing: 0; background: v
 main > .rolagem > table, main > table { border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); vertical-align: top; }
 tbody tr:last-child td { border-bottom: none; }
-th { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--sutil); background: #f7f9f7; white-space: nowrap; }
+th { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--sutil); background: #faf7f3; white-space: nowrap; }
 thead th:first-child { border-top-left-radius: var(--raio); }
 thead th:last-child { border-top-right-radius: var(--raio); }
-tbody tr:hover td { background: #fafcfa; }
+tbody tr:hover td { background: #fcfaf7; }
 .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 tfoot td { border-top: 1px solid var(--borda-forte); border-bottom: none; }
 td a { white-space: nowrap; }
@@ -129,13 +132,13 @@ tr.inativo td { color: var(--sutil); }
 
 /* ---------------------------------------------------------------- selos e legenda */
 .selo { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
-.selo-liberado, .selo-expedido { background: var(--verde-claro); color: var(--verde); }
+.selo-liberado, .selo-expedido { background: var(--ok-claro); color: var(--ok); }
 .selo-quarentena, .selo-reservado { background: var(--amarelo-claro); color: var(--amarelo); }
 .selo-bloqueado, .selo-vencido { background: var(--vermelho-claro); color: var(--vermelho); }
-.selo-cancelado { background: #eceeec; color: var(--sutil); }
+.selo-cancelado { background: #eee9e3; color: var(--sutil); }
 .selo-classe-A { background: var(--verde); color: #fff; }
 .selo-classe-B { background: var(--amarelo-claro); color: var(--amarelo); }
-.selo-classe-C { background: #eceeec; color: var(--sutil); }
+.selo-classe-C { background: #eee9e3; color: var(--sutil); }
 .legenda { font-size: .82rem; color: var(--sutil); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin: 4px 0 0; }
 .legenda > span { display: inline-flex; align-items: center; gap: 6px; }
 .cor { display: inline-block; width: 12px; height: 12px; border-radius: 4px; }
@@ -147,7 +150,7 @@ tr.inativo td { color: var(--sutil); }
 
 /* ---------------------------------------------------------------- mensagens */
 .msg { padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-weight: 500; border: 1px solid transparent; }
-.msg-ok { background: var(--verde-claro); color: var(--verde-escuro); border-color: #bfe3cd; }
+.msg-ok { background: var(--ok-claro); color: var(--ok-escuro); border-color: #bfe3cd; }
 .msg-alerta { background: var(--amarelo-claro); color: #6e4600; border-color: #f0d68a; }
 .msg-erro { background: var(--vermelho-claro); color: var(--vermelho); border-color: #f5c2bd; }
 
@@ -155,7 +158,7 @@ tr.inativo td { color: var(--sutil); }
 label { display: block; font-size: .86rem; font-weight: 600; color: var(--sutil); }
 input, select { display: block; width: 100%; margin-top: 5px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--texto);
   border: 1px solid var(--borda-forte); border-radius: 10px; background: #fff; min-height: 46px; }
-input:focus, select:focus { outline: 3px solid rgba(31,122,77,.25); border-color: var(--verde); }
+input:focus, select:focus { outline: 3px solid rgba(139,94,60,.25); border-color: var(--verde); }
 .formulario { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px 18px; }
 .formulario .largo { grid-column: 1 / -1; }
 .formulario h2, .formulario p { margin: 0; }
@@ -203,7 +206,7 @@ dl.dados dd { margin: 0; overflow-wrap: anywhere; }
 /* ---------------------------------------------------------------- login */
 .login { max-width: 400px; margin: min(10vh, 80px) auto 0; }
 .login-marca { text-align: center; margin-bottom: 22px; }
-.login-marca img { display: block; margin: 0 auto 12px; border-radius: 16px; box-shadow: 0 6px 20px rgba(20,83,47,.25); }
+.login-marca img { display: block; margin: 0 auto 12px; border-radius: 16px; box-shadow: 0 6px 20px rgba(107,68,40,.25); }
 .login-marca h1 { margin: 0 0 4px; font-weight: 500; color: var(--verde-escuro); }
 .login-marca h1 b { font-weight: 800; color: var(--verde); }
 .login-marca p { margin: 0; color: var(--sutil); }
@@ -241,7 +244,7 @@ dl.dados dd { margin: 0; overflow-wrap: anywhere; }
   table.responsiva tbody tr { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); margin-bottom: 10px;
     padding: 6px 14px; box-shadow: var(--sombra); }
   table.responsiva td { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 7px 0;
-    border-bottom: 1px solid #eef1ee; text-align: right; white-space: normal; }
+    border-bottom: 1px solid #f1ebe4; text-align: right; white-space: normal; }
   table.responsiva td:last-child { border-bottom: none; }
   table.responsiva td a { white-space: normal; overflow-wrap: anywhere; }
   table.responsiva td::before { content: attr(data-label); flex: none; max-width: 45%; text-align: left; font-size: .72rem; font-weight: 600;
@@ -259,7 +262,7 @@ dl.dados dd { margin: 0; overflow-wrap: anywhere; }
   table.responsiva tfoot tr { display: flex; justify-content: space-between; padding: 10px 14px; background: var(--cartao);
     border: 1px solid var(--borda); border-radius: var(--raio); }
   table.responsiva tfoot td { display: block; width: auto; padding: 0; border: none; }
-  .cartao table.responsiva tbody tr { box-shadow: none; background: #fbfcfb; }
+  .cartao table.responsiva tbody tr { box-shadow: none; background: #fdfbf8; }
 }
 
 /* tablet: cartões das listas principais em duas colunas */

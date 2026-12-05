@@ -12,9 +12,9 @@
 }
 
 :root {
-  --fundo: #c9d2c3; --painel: #eef1ea; --salvia: #e1e7d8; --salvia-forte: #d3dcc8;
-  --verde: #0d3d22; --verde-2: #17603c; --menta: #a6e8bf; --menta-clara: #dcf3e4;
-  --tinta: #15241b; --texto: #3a4a40; --musgo: #4f6556; --linha: #cfd8c8;
+  --fundo: #d9ccbd; --painel: #f4efe8; --salvia: #e9dfd3; --salvia-forte: #ddcfbf;
+  --verde: #7d5333; --verde-2: #9a6a42; --menta: #f0d9bd; --menta-clara: #f7ecdf;
+  --tinta: #261b13; --texto: #4a3c31; --musgo: #6b5848; --linha: #ddd0c2;
   --ambar: #b97a0c; --ambar-claro: #f6e7c4; --azul: #1c5fa6; --azul-claro: #d6e4f3;
   --vermelho: #b42318; --vermelho-claro: #fbe1de;
   --raio: 1.375rem; --raio-p: 0.875rem;
@@ -44,11 +44,11 @@ p { margin: 0; text-wrap: pretty; }
   transition: background .25s, transform .25s var(--saida), box-shadow .25s; box-shadow: 0 0.5rem 1.125rem -0.625rem rgba(10, 20, 14, .45); }
 .botao .seta { width: 2.375rem; height: 2.375rem; border-radius: 50%; background: #fff; color: var(--verde); display: grid; place-items: center;
   transition: transform .35s var(--saida); }
-.botao:hover { background: #092f1a; transform: translateY(-1px); }
+.botao:hover { background: #5e3d24; transform: translateY(-1px); }
 .botao:hover .seta { transform: translateX(0.1875rem) rotate(-45deg); }
 .botao.claro { background: var(--menta); color: var(--verde); box-shadow: none; }
 .botao.claro .seta { background: var(--verde); color: #fff; }
-.botao.claro:hover { background: #bff0d0; }
+.botao.claro:hover { background: #f5e4cf; }
 .botao.compacto { padding: 0 1.375rem; min-height: 2.75rem; background: var(--tinta); }
 .botao.compacto:hover { background: var(--verde); }
 
@@ -129,7 +129,7 @@ p { margin: 0; text-wrap: pretty; }
 .versoes-palco { background: var(--salvia); border-radius: 1.125rem; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: clamp(1.75rem, 4vw, 3rem) 1.25rem; }
 
 .celular { width: min(18.25rem, 100%); border-radius: 2.625rem; background: var(--tinta); padding: 0.6875rem; box-shadow: 0 1.875rem 3.75rem -1.5625rem rgba(15, 25, 20, .5); }
-.celular-tela { border-radius: 2rem; overflow: hidden; background: #f3f5f2; height: 35rem; display: flex; flex-direction: column; font-size: 0.75rem; }
+.celular-tela { border-radius: 2rem; overflow: hidden; background: #f6f2ed; height: 35rem; display: flex; flex-direction: column; font-size: 0.75rem; }
 .cel-topo { background: var(--verde); color: #fff; padding: 1.875rem 1rem 0.75rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
 .cel-topo b { font-weight: 800; color: var(--menta); }
 .cel-topo img { border-radius: 0.4375rem; }
@@ -171,7 +171,7 @@ p { margin: 0; text-wrap: pretty; }
   display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; }
 .passos b { color: #fff; font-size: 1.02rem; }
 .passos span { font-size: .92rem; }
-.rodape { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding: 0.25rem 0.75rem 0.5rem; font-size: .85rem; color: #33463a; }
+.rodape { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding: 0.25rem 0.75rem 0.5rem; font-size: .85rem; color: #4a3a2e; }
 
 /* ---------------------------------------------------------------- animação
    O conteúdo é visível por padrão; a classe .visto (posta pelo JS um pouco antes de o bloco entrar na tela) toca a entrada. */
